@@ -615,14 +615,6 @@ function SignPlayer({ site, lang, t, autoplay }) {
         <Segmented label={t.speed} value={speed} onChange={setSpeed} options={[0.75, 1, 1.25].map((v) => [v, `${fmtNum(v, lang)}×`])} />
       </div>
 
-      <div className="card p-3">
-        <p className="text-[12px] font-semibold text-muted mb-2">{t.glossLabel} · {t.sentence} {fmtNum(si + 1, lang)} {t.of} {fmtNum(sentences.length, lang)}</p>
-        <ol className="flex flex-wrap gap-1.5" dir="rtl">
-          {sentences[si].map((g, i) => (
-            <li key={i} className={`px-2 py-0.5 rounded-md text-[13px] font-semibold ${i === gi && playing ? "bg-accent text-onaccent" : i < gi ? "bg-psoft text-primary" : "bg-sunk text-ink"}`}>{g}</li>
-          ))}
-        </ol>
-      </div>
     </section>
   );
 }
