@@ -273,7 +273,7 @@ const T = {
     approve: "اعتماد الجدول", approved: "تم اعتماد جدولك", driverQ: "هل ترغب بسائق خاص يرافقك طوال هذا الجدول؟", yes: "نعم", noSelf: "لا، سأتنقل بنفسي",
     visitType: "نوع الزيارة", solo: "فرد / شخصين", soloCar: "سيارة سيدان صغيرة", group: "عائلة / مجموعة", groupCar: "سيارة عائلية كبيرة SUV / Van",
     sendDrivers: "إرسال الطلب للسائقين", sending: "جاري إرسال جدولك السياحي لسائقي الفئة المختارة فقط...", accepted: "تم قبول طلبك",
-    driver: "سائقك", plate: "رقم اللوحة", carType: "السيارة", arrivesIn: "يصل خلال", min: "د", silent: "تواصل صامت",
+    driver: "سائقك", plate: "رقم اللوحة", carType: "السيارة", arrivesIn: "يصل خلال", min: "د", silent: "راسل السائق",
     seats: "مقاعد", selfNote: "تنقّل بنفسك. الطرق والأوقات في جدولك.", withDriver: "مع سائقك", cancel: "إلغاء",
   },
   en: {
@@ -305,7 +305,7 @@ const T = {
     approve: "Approve schedule", approved: "Your schedule is approved", driverQ: "Would you like a private driver for this whole schedule?", yes: "Yes", noSelf: "No, I'll get around myself",
     visitType: "Who is travelling?", solo: "Solo / two people", soloCar: "Small sedan", group: "Family / group", groupCar: "Large family car (SUV / Van)",
     sendDrivers: "Send request to drivers", sending: "Sending your tour schedule to drivers in the chosen class only...", accepted: "Your request was accepted",
-    driver: "Your driver", plate: "Plate", carType: "Car", arrivesIn: "Arrives in", min: "min", silent: "Silent chat",
+    driver: "Your driver", plate: "Plate", carType: "Car", arrivesIn: "Arrives in", min: "min", silent: "Message driver",
     seats: "seats", selfNote: "Travel on your own. Routes and times are in your schedule.", withDriver: "with your driver", cancel: "Cancel",
   },
 };
@@ -1299,8 +1299,7 @@ function SilentChat({ ride, setRide, lang, t }) {
   };
   const dir = RTL_LANGS.includes(clang) ? "rtl" : "ltr";
   return (
-    <section className="grid grid-cols-1 gap-2.5" aria-labelledby="chat-h">
-      <h3 id="chat-h" className="text-sm font-bold">{t.silent}</h3>
+    <section className="grid grid-cols-1 gap-2.5" aria-label={t.silent}>
       <LangChips value={clang} onChange={setClang} label={t.menuLang} />
       {ride.msgs.length > 0 && (
         <ol className="grid gap-2 rounded-2xl bg-sunk p-2.5" aria-live="polite">
