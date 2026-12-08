@@ -246,7 +246,7 @@ const DRIVERS = {
 
 const T = {
   ar: {
-    langBtn: "English", langShort: "EN", signMode: "الإشارة", signOn: "وضع لغة الإشارة مفعّل",
+    langLabel: "اللغة", darkMode: "الوضع الداكن", signMode: "الإشارة", signOn: "وضع لغة الإشارة مفعّل",
     hello: "أهلًا بك في المدينة المنورة", helloSub: "٥ معالم تاريخية قريبة منك", nearHotel: "موقعك: قرب المسجد النبوي",
     openMap: "افتح الخريطة", services: "الخدمات", svcMap: "الخريطة", svcPlan: "خطط يومي", svcNearest: "أقرب معلم", svcSign: "لغة الإشارة",
     landmarks: "المعالم", planCta: "خطط ليومي بالذكاء الاصطناعي", planSub: "جدول مرتب حسب وقتك واهتماماتك", startBtn: "ابدأ",
@@ -278,7 +278,7 @@ const T = {
     seats: "مقاعد", selfNote: "تنقّل بنفسك. الطرق والأوقات في جدولك.", withDriver: "مع سائقك", cancel: "إلغاء",
   },
   en: {
-    langBtn: "العربية", langShort: "ع", signMode: "Sign", signOn: "Sign language mode on",
+    langLabel: "Language", darkMode: "Dark mode", signMode: "Sign", signOn: "Sign language mode on",
     hello: "Welcome to Madinah", helloSub: "5 historic landmarks near you", nearHotel: "You're near the Prophet's Mosque",
     openMap: "Open map", services: "Services", svcMap: "Map", svcPlan: "Plan my day", svcNearest: "Nearest site", svcSign: "Sign language",
     landmarks: "Landmarks", planCta: "Plan my day with AI", planSub: "A schedule built around your time and interests", startBtn: "Start",
@@ -476,6 +476,8 @@ const ICONS = {
   x: "M6 6l12 12M18 6 6 18",
   plus: "M12 5v14M5 12h14",
   minus: "M5 12h14",
+  sun: "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  moon: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
   calendar: "M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5",
 };
 function Icon({ name, size = 20, className = "", fill = false }) {
@@ -861,7 +863,42 @@ function TextSummary({ site, lang, t }) {
 }
 
 /* ───────────── Shared bits ───────────── */
-function TopBar({ lang, setLang, signMode, setSignMode, t, onHome }) {
+const UI_LANGS = WORLD_LANGS.filter(([id]) => T[id]);
+function LangMenu({ lang, setLang, t }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!open) return;
+    const off = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", off); document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", off); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  const cur = UI_LANGS.find(([id]) => id === lang);
+  return (
+    <div className="relative" ref={ref}>
+      <button onClick={() => setOpen(!open)} aria-haspopup="listbox" aria-expanded={open} aria-label={t.langLabel}
+        className="flex items-center gap-1.5 h-9 px-3 rounded-full bg-sunk text-[13px] font-bold">
+        <Icon name="globe" size={16} /><span>{cur ? cur[1] : lang}</span><Icon name="down" size={14} className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <ul role="listbox" aria-label={t.langLabel} className="rise absolute top-11 end-0 z-50 min-w-[10rem] card p-1.5 grid gap-0.5">
+          {UI_LANGS.map(([id, name]) => (
+            <li key={id}>
+              <button role="option" aria-selected={id === lang} lang={id} onClick={() => { setLang(id); setOpen(false); }}
+                className={`w-full h-10 px-3 rounded-lg flex items-center justify-between gap-3 text-[14px] font-semibold ${id === lang ? "bg-psoft text-primary" : "text-ink hover:bg-sunk"}`}>
+                {name}{id === lang && <Icon name="check" size={16} />}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+function TopBar({ lang, setLang, theme, setTheme, t, onHome }) {
+  const dark = theme === "dark";
   return (
     <header className="sticky z-40 bg-surface border-b border-line" style={{ top: "env(safe-area-inset-top,0px)" }}>
       <div className="gutter flex items-center gap-2 h-14">
@@ -872,14 +909,11 @@ function TopBar({ lang, setLang, signMode, setSignMode, t, onHome }) {
             <span className="text-[10px] text-muted font-semibold tracking-wide">{lang === "ar" ? "Esharah" : "إشارة"}</span>
           </span>
         </button>
-        <button role="switch" aria-checked={signMode} aria-label={t.svcSign} onClick={() => setSignMode(!signMode)}
-          className={`flex items-center gap-1.5 h-9 px-3 rounded-full text-[13px] font-semibold transition-colors ${signMode ? "bg-primary text-onprimary" : "bg-sunk text-ink"}`}>
-          <Icon name="hand" size={16} />{t.signMode}
-          <span className={`w-6 h-3.5 rounded-full relative ${signMode ? "bg-white/40" : "bg-line"}`} aria-hidden="true"><span className={`absolute top-0.5 w-2.5 h-2.5 rounded-full bg-white shadow transition-all ${signMode ? "start-3" : "start-0.5"}`}></span></span>
+        <button role="switch" aria-checked={dark} aria-label={t.darkMode} onClick={() => setTheme(dark ? "light" : "dark")}
+          className="grid place-items-center w-9 h-9 rounded-full bg-sunk text-ink">
+          <Icon name={dark ? "sun" : "moon"} size={18} />
         </button>
-        <button onClick={() => setLang(lang === "ar" ? "en" : "ar")} className="flex items-center gap-1 h-9 px-3 rounded-full bg-sunk text-[13px] font-bold" aria-label={t.langBtn}>
-          <Icon name="globe" size={16} /><span lang={lang === "ar" ? "en" : "ar"}>{t.langShort}</span>
-        </button>
+        <LangMenu lang={lang} setLang={setLang} t={t} />
       </div>
     </header>
   );
@@ -1580,7 +1614,7 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
 
 /* ───────────── App ───────────── */
 function App() {
-  const initialLang = (() => { try { const s = localStorage.getItem("esharah-lang"); if (s) return s; } catch (e) {} return (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en"; })();
+  const initialLang = (() => { try { const s = localStorage.getItem("esharah-lang"); if (s && T[s]) return s; } catch (e) {} return (navigator.language || "ar").toLowerCase().startsWith("ar") ? "ar" : "en"; })();
   const [lang, setLang] = useState(initialLang);
   const [signMode, setSignMode] = useState(() => { try { return localStorage.getItem("esharah-sign") === "1"; } catch (e) { return false; } });
   const [screen, setScreen] = useState({ name: "home", id: null });
@@ -1590,7 +1624,9 @@ function App() {
   const [order, setOrder] = useState(null); // { id, arriveMin }
   const openOrder = useCallback((id, arriveMin = null) => setOrder({ id, arriveMin }), []);
   const [announce, setAnnounce] = useState("");
-  const t = T[lang];
+  const [theme, setTheme] = useState(() => { try { const v = localStorage.getItem("esharah-theme"); if (v) return v; } catch (e) {} return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; });
+  useEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem("esharah-theme", theme); } catch (e) {} }, [theme]);
+  const t = T[lang] || T.ar;
 
   useEffect(() => {
     document.documentElement.lang = lang; document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
@@ -1608,7 +1644,7 @@ function App() {
   return (
     <div className="min-h-full max-w-[30rem] mx-auto bg-bg pb-20">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-3 focus:bg-surface">{t.skip}</a>
-      <TopBar lang={lang} setLang={setLang} signMode={signMode} setSignMode={setSignMode} t={t} onHome={() => go("home")} />
+      <TopBar lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} t={t} onHome={() => go("home")} />
       {signMode && <div className="gutter py-2 bg-psoft text-primary text-[12px] font-semibold flex items-center gap-1.5" role="status"><Icon name="hand" size={14} />{t.signOn}</div>}
       <div id="main">
         {screen.name === "home" && <HomeScreen lang={lang} t={t} go={go} signMode={signMode} setSignMode={setSignMode} openOrder={openOrder} />}
