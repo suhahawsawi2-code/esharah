@@ -190,39 +190,33 @@ const INTERESTS = [
    Local Madinah shops. Locations, menus and prices are demo data. */
 const PARTNERS = [
   {
-    id: "akaai", kind: "sweets", partner: true, lat: 24.4598, lng: 39.6028, visit: 20, open: [420, 1380],
-    name: { ar: "العكعي", en: "Al-Akaai" },
-    tag: { ar: "تمور وحلويات مدينية", en: "Madinah dates & sweets" },
-    hours: { ar: "٧:٠٠ ص – ١١:٠٠ م (تجريبي)", en: "7:00 AM – 11:00 PM (sample)" },
+    id: "kaki", kind: "sweets", partner: true, url: "https://alkakibakery.com/", lat: 24.4598, lng: 39.6028, visit: 20, open: [420, 1380],
+    name: { ar: "الكعكي", en: "Alkaki Bakery" },
+    tag: { ar: "مخبوزات وحلويات مدينية منذ ١٩١٧", en: "Madinah bakery & sweets since 1917" },
     menu: [
-      { id: "ajwa", emoji: "🌴", price: 35, gloss: ["تمر", "عجوة", "علبة"], name: { ar: "تمر عجوة", en: "Ajwa dates", ur: "عجوہ کھجور", id: "Kurma Ajwa", tr: "Acve hurması", fr: "Dattes Ajwa" } },
-      { id: "maamoul", emoji: "🍪", price: 20, gloss: ["معمول", "تمر", "حلو"], name: { ar: "معمول بالتمر", en: "Date maamoul", ur: "کھجور معمول", id: "Kue maamoul kurma", tr: "Hurmalı mamul", fr: "Maamoul aux dattes" } },
-      { id: "box", emoji: "🎁", price: 60, gloss: ["هدية", "علبة", "تمر"], name: { ar: "علبة هدية", en: "Gift box", ur: "تحفہ ڈبہ", id: "Kotak hadiah", tr: "Hediye kutusu", fr: "Coffret cadeau" } },
-      { id: "water", emoji: "💧", price: 3, gloss: ["ماء", "بارد"], name: { ar: "ماء بارد", en: "Cold water", ur: "ٹھنڈا پانی", id: "Air dingin", tr: "Soğuk su", fr: "Eau fraîche" } },
+      { id: "maamoul", emoji: "🍪", price: 25, name: { ar: "معمول", en: "Ma'amoul", ur: "معمول", id: "Kue maamoul", tr: "Mamul kurabiyesi", fr: "Maamoul" } },
+      { id: "shawabeer", emoji: "🥐", price: 15, name: { ar: "شوابير", en: "Shawabeer pastries", ur: "شوابیر", id: "Kue shawabeer", tr: "Şevabir hamur işi", fr: "Pâtisseries shawabeer" } },
+      { id: "kaak", emoji: "🥯", price: 12, name: { ar: "كعك", en: "Ka'ak", ur: "کعک", id: "Kue ka'ak", tr: "Kâk", fr: "Ka'ak" } },
+      { id: "box", emoji: "🎁", price: 60, name: { ar: "علبة حلويات", en: "Sweets box", ur: "مٹھائی کا ڈبہ", id: "Kotak manisan", tr: "Tatlı kutusu", fr: "Boîte de douceurs" } },
     ],
   },
   {
-    id: "suwaiq", kind: "cup", partner: true, lat: 24.4478, lng: 39.6150, visit: 20, open: [360, 1410],
-    name: { ar: "سويق", en: "Suwaiq" },
-    tag: { ar: "مشروبات مدينية تقليدية", en: "Traditional Madinah drinks" },
-    hours: { ar: "٦:٠٠ ص – ١١:٣٠ م (تجريبي)", en: "6:00 AM – 11:30 PM (sample)" },
+    id: "saweeq", kind: "cup", partner: true, url: "https://saweegsa.com/ar", lat: 24.4478, lng: 39.6150, visit: 20, open: [360, 1410],
+    name: { ar: "سويق", en: "Saweeq" },
+    tag: { ar: "سويق تقليدي وتلبينة نبوية", en: "Traditional sawiq & talbina" },
     menu: [
-      { id: "suwaiq", emoji: "🥤", price: 12, gloss: ["سويق", "بارد", "كوب"], name: { ar: "سويق بارد", en: "Cold suwaiq", ur: "ٹھنڈا سویق", id: "Suwaiq dingin", tr: "Soğuk süveyk", fr: "Suwaiq frais" } },
-      { id: "sobia", emoji: "🧃", price: 10, gloss: ["سوبيا", "كوب"], name: { ar: "سوبيا", en: "Sobia", ur: "سوبیا", id: "Sobia", tr: "Sobya", fr: "Sobia" } },
-      { id: "qahwa", emoji: "☕", price: 8, gloss: ["قهوة", "عربي", "حار"], name: { ar: "قهوة عربية", en: "Arabic coffee", ur: "عربی قہوہ", id: "Kopi Arab", tr: "Arap kahvesi", fr: "Café arabe" } },
-      { id: "dates", emoji: "🌴", price: 6, gloss: ["تمر", "قليل"], name: { ar: "تمر مع القهوة", en: "Dates with coffee", ur: "قہوے کے ساتھ کھجور", id: "Kurma pendamping", tr: "Kahve yanı hurma", fr: "Dattes avec le café" } },
+      { id: "sawiq", emoji: "🥤", price: 18, name: { ar: "سويق", en: "Sawiq", ur: "سویق", id: "Sawiq", tr: "Süveyk", fr: "Sawiq" } },
+      { id: "talbina", emoji: "🥣", price: 20, name: { ar: "تلبينة نبوية", en: "Talbina", ur: "تلبینہ", id: "Talbina", tr: "Telbine", fr: "Talbina" } },
+      { id: "gift", emoji: "🎁", price: 75, name: { ar: "علبة هدايا", en: "Gift box", ur: "تحفہ ڈبہ", id: "Kotak hadiah", tr: "Hediye kutusu", fr: "Coffret cadeau" } },
     ],
   },
   {
-    id: "talbina", kind: "bowl", partner: true, lat: 24.4880, lng: 39.6105, visit: 25, open: [360, 1320],
-    name: { ar: "تلبينة المدينة", en: "Talbina Al-Madinah" },
-    tag: { ar: "تلبينة وأكلات خفيفة", en: "Talbina & light bites" },
-    hours: { ar: "٦:٠٠ ص – ١٠:٠٠ م (تجريبي)", en: "6:00 AM – 10:00 PM (sample)" },
+    id: "labenah", kind: "bowl", partner: true, url: "https://salla.sa/labenah", lat: 24.4880, lng: 39.6105, visit: 25, open: [360, 1320],
+    name: { ar: "لبنة", en: "Labenah" },
+    tag: { ar: "تلبينة نبوية من المدينة", en: "Talbina from Madinah" },
     menu: [
-      { id: "talbina", emoji: "🥣", price: 15, gloss: ["تلبينة", "حار", "صحن"], name: { ar: "تلبينة بالعسل", en: "Talbina with honey", ur: "شہد والی تلبینہ", id: "Talbina madu", tr: "Ballı telbine", fr: "Talbina au miel" } },
-      { id: "talbinaDates", emoji: "🍯", price: 17, gloss: ["تلبينة", "تمر"], name: { ar: "تلبينة بالتمر", en: "Talbina with dates", ur: "کھجور والی تلبینہ", id: "Talbina kurma", tr: "Hurmalı telbine", fr: "Talbina aux dattes" } },
-      { id: "bread", emoji: "🫓", price: 7, gloss: ["خبز", "تميس"], name: { ar: "خبز تميس", en: "Tamees bread", ur: "تمیس روٹی", id: "Roti tamees", tr: "Temis ekmeği", fr: "Pain tamees" } },
-      { id: "tea", emoji: "🍵", price: 5, gloss: ["شاي", "حار", "كوب"], name: { ar: "شاي بالنعناع", en: "Mint tea", ur: "پودینے کی چائے", id: "Teh mint", tr: "Naneli çay", fr: "Thé à la menthe" } },
+      { id: "talbina", emoji: "🥣", price: 20, name: { ar: "تلبينة نبوية", en: "Talbina", ur: "تلبینہ", id: "Talbina", tr: "Telbine", fr: "Talbina" } },
+      { id: "pack", emoji: "🌾", price: 35, name: { ar: "كيس تلبينة", en: "Talbina pack", ur: "تلبینہ پیک", id: "Paket talbina", tr: "Telbine paketi", fr: "Sachet de talbina" } },
     ],
   },
 ];
@@ -274,13 +268,13 @@ const T = {
     whyNear: "الأقرب لموقعك", whyInterest: "يناسب اهتمامك:", skip: "تخطَّ إلى المحتوى",
     partners: "متاجر محلية شريكة", partnerTag: "شريك", order: "طلب مسبق / توصيل", restStop: "استراحة وتسوق", whyRest: "استراحة قريبة من محطتك",
     menuLang: "لغة القائمة", pickup: "طلب مسبق", pickupSub: "جاهز عند وصولك", delivery: "توصيل", deliverySub: "إلى فندقك", sar: "ر.س",
-    yourOrder: "طلبك", addItems: "اختر بالصور، بدون كتابة", sendOrder: "أرسل الطلب", orderSent: "تم إرسال طلبك", orderNo: "رقم الطلب",
-    readyAt: "يجهز الساعة", showStaff: "اعرض هذه الشاشة للموظف", close: "إغلاق", signItem: "شاهد بالإشارة", qty: "الكمية", remove: "إنقاص", add: "زيادة",
+    yourOrder: "طلبك", sendOrder: "أرسل الطلب", orderSent: "تم إرسال طلبك", orderNo: "رقم الطلب",
+    readyAt: "يجهز الساعة", showStaff: "اعرض هذه الشاشة للموظف", close: "إغلاق", qty: "الكمية", remove: "إنقاص", add: "زيادة",
     approve: "اعتماد الجدول", approved: "تم اعتماد جدولك", driverQ: "هل ترغب بسائق خاص يرافقك طوال هذا الجدول؟", yes: "نعم", noSelf: "لا، سأتنقل بنفسي",
     visitType: "نوع الزيارة", solo: "فرد / شخصين", soloCar: "سيارة سيدان صغيرة", group: "عائلة / مجموعة", groupCar: "سيارة عائلية كبيرة SUV / Van",
     sendDrivers: "إرسال الطلب للسائقين", sending: "جاري إرسال جدولك السياحي لسائقي الفئة المختارة فقط...", accepted: "تم قبول طلبك",
-    driver: "سائقك", plate: "رقم اللوحة", carType: "السيارة", arrivesIn: "يصل خلال", min: "د", silent: "تواصل صامت", silentSub: "رسائل جاهزة تصل للسائق مترجمة للعربية",
-    driverSees: "يقرأها السائق:", seats: "مقاعد", selfNote: "تنقّل بنفسك. الطرق والأوقات في جدولك.", withDriver: "مع سائقك", cancel: "إلغاء",
+    driver: "سائقك", plate: "رقم اللوحة", carType: "السيارة", arrivesIn: "يصل خلال", min: "د", silent: "تواصل صامت",
+    seats: "مقاعد", selfNote: "تنقّل بنفسك. الطرق والأوقات في جدولك.", withDriver: "مع سائقك", cancel: "إلغاء",
   },
   en: {
     langBtn: "العربية", langShort: "ع", signMode: "Sign", signOn: "Sign language mode on",
@@ -306,13 +300,13 @@ const T = {
     whyNear: "Closest to you", whyInterest: "Matches:", skip: "Skip to content",
     partners: "Local partner shops", partnerTag: "Partner", order: "Pre-order / Delivery", restStop: "Rest & shop", whyRest: "A rest stop near your route",
     menuLang: "Menu language", pickup: "Pre-order", pickupSub: "Ready when you arrive", delivery: "Delivery", deliverySub: "To your hotel", sar: "SAR",
-    yourOrder: "Your order", addItems: "Pick by picture, no typing", sendOrder: "Send order", orderSent: "Your order is sent", orderNo: "Order no.",
-    readyAt: "Ready at", showStaff: "Show this screen to the staff", close: "Close", signItem: "Watch in sign", qty: "Quantity", remove: "Less", add: "More",
+    yourOrder: "Your order", sendOrder: "Send order", orderSent: "Your order is sent", orderNo: "Order no.",
+    readyAt: "Ready at", showStaff: "Show this screen to the staff", close: "Close", qty: "Quantity", remove: "Less", add: "More",
     approve: "Approve schedule", approved: "Your schedule is approved", driverQ: "Would you like a private driver for this whole schedule?", yes: "Yes", noSelf: "No, I'll get around myself",
     visitType: "Who is travelling?", solo: "Solo / two people", soloCar: "Small sedan", group: "Family / group", groupCar: "Large family car (SUV / Van)",
     sendDrivers: "Send request to drivers", sending: "Sending your tour schedule to drivers in the chosen class only...", accepted: "Your request was accepted",
-    driver: "Your driver", plate: "Plate", carType: "Car", arrivesIn: "Arrives in", min: "min", silent: "Silent chat", silentSub: "Ready messages, translated to Arabic for the driver",
-    driverSees: "Driver reads:", seats: "seats", selfNote: "Travel on your own. Routes and times are in your schedule.", withDriver: "with your driver", cancel: "Cancel",
+    driver: "Your driver", plate: "Plate", carType: "Car", arrivesIn: "Arrives in", min: "min", silent: "Silent chat",
+    seats: "seats", selfNote: "Travel on your own. Routes and times are in your schedule.", withDriver: "with your driver", cancel: "Cancel",
   },
 };
 
@@ -978,11 +972,10 @@ function LangChips({ value, onChange, label }) {
 }
 
 /* ───────────── Partner order sheet (demo) ───────────── */
-function OrderSheet({ shop, lang, t, signMode, arriveMin, onClose }) {
+function OrderSheet({ shop, lang, t, arriveMin, onClose }) {
   const [mlang, setMlang] = useState(lang);
   const [mode, setMode] = useState("pickup");
   const [cart, setCart] = useState({});
-  const [signFor, setSignFor] = useState(null);
   const [sent, setSent] = useState(null);
   const items = shop.menu.filter((m) => cart[m.id]);
   const total = items.reduce((a, m) => a + m.price * cart[m.id], 0);
@@ -990,7 +983,6 @@ function OrderSheet({ shop, lang, t, signMode, arriveMin, onClose }) {
   const bump = (id, d) => setCart((c) => ({ ...c, [id]: Math.max(0, Math.min(9, (c[id] || 0) + d)) }));
   const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
   const readyMin = arriveMin != null ? arriveMin : Math.ceil((nowMin() + (mode === "delivery" ? 35 : 15)) / 5) * 5;
-  const signItem = signFor && shop.menu.find((m) => m.id === signFor);
   const dir = RTL_LANGS.includes(mlang) ? "rtl" : "ltr";
 
   if (sent) return (
@@ -1043,15 +1035,7 @@ function OrderSheet({ shop, lang, t, signMode, arriveMin, onClose }) {
           <LangChips value={mlang} onChange={setMlang} label={t.menuLang} />
         </div>
 
-        {signMode && signItem && (
-          <div className="relative">
-            <SignPlayer key={signItem.id + lang} lang={lang} t={t} autoplay
-              site={{ id: signItem.id, gloss: { ar: [signItem.gloss] }, summary: { ar: [signItem.name.ar], en: [signItem.name.en] } }} />
-          </div>
-        )}
-
         <div>
-          <p className="text-[12px] font-semibold text-muted mb-1.5">{t.addItems}</p>
           <ul className="grid grid-cols-2 gap-2">
             {shop.menu.map((m) => {
               const q = cart[m.id] || 0;
@@ -1068,12 +1052,6 @@ function OrderSheet({ shop, lang, t, signMode, arriveMin, onClose }) {
                     <span className="w-5 text-center font-bold num" aria-live="polite">{fmtNum(q, lang)}</span>
                     <button onClick={() => bump(m.id, 1)} className="w-9 h-9 rounded-full bg-primary text-onprimary grid place-items-center" aria-label={t.add}><Icon name="plus" size={16} /></button>
                   </div>
-                  {signMode && (
-                    <button onClick={() => setSignFor(m.id)} aria-pressed={signFor === m.id}
-                      className={`mt-1 h-8 px-2.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${signFor === m.id ? "bg-accent text-onaccent" : "bg-asoft text-ink"}`}>
-                      <Icon name="hand" size={14} />{t.signItem}
-                    </button>
-                  )}
                 </li>
               );
             })}
@@ -1311,7 +1289,7 @@ function DriverCard({ cls, lang, t, compact }) {
   );
 }
 
-function SilentChat({ ride, setRide, lang, t, signMode }) {
+function SilentChat({ ride, setRide, lang, t }) {
   const [clang, setClang] = useState(lang);
   const endRef = useRef(null);
   useEffect(() => { endRef.current && endRef.current.scrollIntoView({ block: "nearest" }); }, [ride.msgs.length]);
@@ -1322,10 +1300,7 @@ function SilentChat({ ride, setRide, lang, t, signMode }) {
   const dir = RTL_LANGS.includes(clang) ? "rtl" : "ltr";
   return (
     <section className="grid grid-cols-1 gap-2.5" aria-labelledby="chat-h">
-      <div>
-        <h3 id="chat-h" className="text-sm font-bold flex items-center gap-1.5"><Icon name="chat" size={16} />{t.silent}{signMode && <span className="ms-1 inline-flex items-center gap-1 px-2 rounded-full bg-asoft text-[11px]"><Icon name="hand" size={12} />{t.optSign}</span>}</h3>
-        <p className="text-[12px] text-muted">{t.silentSub}</p>
-      </div>
+      <h3 id="chat-h" className="text-sm font-bold">{t.silent}</h3>
       <LangChips value={clang} onChange={setClang} label={t.menuLang} />
       {ride.msgs.length > 0 && (
         <ol className="grid gap-2 rounded-2xl bg-sunk p-2.5" aria-live="polite">
@@ -1334,7 +1309,7 @@ function SilentChat({ ride, setRide, lang, t, signMode }) {
             return (
               <li key={m.key} className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.from === "me" ? "justify-self-start bg-primary text-onprimary" : "justify-self-end bg-surface"}`}>
                 <p className="text-[14px] font-semibold" lang={clang} dir={dir}>{q.emoji ? `${q.emoji} ` : ""}{q[clang]}</p>
-                {m.from === "me" && clang !== "ar" && <p className="text-[11px] opacity-85" lang="ar" dir="rtl">{t.driverSees} {q.ar}</p>}
+                {m.from === "me" && clang !== "ar" && <p className="text-[11px] opacity-85" lang="ar" dir="rtl">{q.ar}</p>}
               </li>
             );
           })}
@@ -1413,7 +1388,7 @@ function DriverSheet({ start, lang, t, signMode, ride, setRide, onSelf, onClose 
             <h2 className="mt-2 font-display text-xl">{t.accepted}</h2>
           </div>
           <DriverCard cls={ride.cls} lang={lang} t={t} />
-          <SilentChat ride={ride} setRide={setRide} lang={lang} t={t} signMode={signMode} />
+          <SilentChat ride={ride} setRide={setRide} lang={lang} t={t} />
           <button onClick={onClose} className="btn btn-ghost">{t.close}</button>
         </>)}
       </div>
@@ -1559,7 +1534,7 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
                   <p className="rounded-xl bg-psoft text-primary px-3 py-2 text-[13px] font-bold flex items-center gap-1.5" role="status"><Icon name="check" size={16} />{t.approved}</p>
                   {ride ? (<>
                     <DriverCard cls={ride.cls} lang={lang} t={t} compact />
-                    <button onClick={() => setSheet("accepted")} className="btn btn-ghost"><Icon name="chat" size={18} />{t.silent}</button>
+                    <button onClick={() => setSheet("accepted")} className="btn btn-ghost">{t.silent}</button>
                   </>) : planner.self ? (
                     <p className="text-[13px] text-muted flex items-center gap-1.5"><Icon name="walk" size={16} />{t.selfNote}</p>
                   ) : (
@@ -1620,7 +1595,7 @@ function App() {
         {screen.name === "planner" && <PlannerScreen lang={lang} t={t} go={go} setTour={setTour} setRoutePreview={setRoutePreview} openOrder={openOrder} signMode={signMode} planner={planner} setPlanner={setPlanner} />}
       </div>
       <BottomNav screen={screen.name} go={go} t={t} />
-      {order && findPlace(order.id) && <OrderSheet key={order.id} shop={findPlace(order.id)} lang={lang} t={t} signMode={signMode} arriveMin={order.arriveMin} onClose={() => setOrder(null)} />}
+      {order && findPlace(order.id) && <OrderSheet key={order.id} shop={findPlace(order.id)} lang={lang} t={t} arriveMin={order.arriveMin} onClose={() => setOrder(null)} />}
       <div className="sr-only" aria-live="polite">{announce}</div>
     </div>
   );
