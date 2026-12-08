@@ -48,6 +48,7 @@ h1,h2,h3{text-wrap:balance}
 .gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid rgb(var(--c-accent));outline-offset:2px;border-radius:10px}
 .num{font-variant-numeric:tabular-nums}
+fieldset{min-width:0}
 @keyframes pulse-ring{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.4);opacity:0}}
 .pulse::after{content:"";position:absolute;inset:0;border-radius:999px;background:rgb(var(--c-user));animation:pulse-ring 2s ease-out infinite}
 @keyframes rise{from{transform:translateY(8px);opacity:.0}to{transform:none;opacity:1}}
@@ -192,7 +193,7 @@ const PARTNERS = [
   {
     id: "kaki", kind: "sweets", partner: true, url: "https://alkakibakery.com/", lat: 24.4598, lng: 39.6028, visit: 20, open: [420, 1380],
     name: { ar: "الكعكي", en: "Alkaki Bakery" },
-    tag: { ar: "مخبوزات وحلويات مدينية منذ ١٩١٧", en: "Madinah bakery & sweets since 1917" },
+    tag: { ar: "حلويات ومخبوزات مدينية", en: "Madinah sweets & bakery" },
     menu: [
       { id: "maamoul", emoji: "🍪", price: 25, name: { ar: "معمول", en: "Ma'amoul", ur: "معمول", id: "Kue maamoul", tr: "Mamul kurabiyesi", fr: "Maamoul" } },
       { id: "shawabeer", emoji: "🥐", price: 15, name: { ar: "شوابير", en: "Shawabeer pastries", ur: "شوابیر", id: "Kue shawabeer", tr: "Şevabir hamur işi", fr: "Pâtisseries shawabeer" } },
@@ -260,13 +261,13 @@ const T = {
     parts: "مقاطع", sec: "ث", prev: "المقطع السابق", next1: "المقطع التالي",
     textSize: "حجم الخط", faq: "أسئلة شائعة",
     plannerTitle: "مخطط يومك", plannerSub: "اختر وقتك واهتماماتك ونرتب لك أقرب المعالم.",
-    timeQ: "الوقت المتاح", h2: "ساعتان", h4: "٤ ساعات", hFull: "يوم كامل", interestsQ: "اهتماماتك", startQ: "وقت البدء", now: "الآن", tomorrow: "غدًا ٨:٠٠ ص",
+    timeQ: "الوقت المتاح", h2: "ساعتان", h4: "٤ ساعات", hFull: "يوم كامل", interestsQ: "اهتماماتك", dayQ: "يوم الزيارة", startQ: "وقت البدء", now: "الآن", today: "اليوم", tomorrow: "غدًا",
     generate: "أنشئ مساري", thinking: ["تحديد موقعك", "حساب المسافات وأوقات التنقل", "ترتيب المعالم حسب القرب والاهتمام"],
     yourRoute: "مسارك المقترح", startTour: "ابدأ الجولة", edit: "تعديل", walk: "مشيًا", car: "بالسيارة", stops: "المحطات", total: "الإجمالي", endAt: "النهاية",
     closedSkip: "مغلق وقت وصولك", tooFar: "لا يكفي الوقت", none: "لا يوجد معلم يناسب الوقت المتاح. جرّب وقتًا أطول أو اهتمامات أخرى.",
     stop: "المحطة", next: "المحطة التالية", endTour: "إنهاء الجولة", tourDone: "انتهت جولتك، تقبّل الله منك",
     whyNear: "الأقرب لموقعك", whyInterest: "يناسب اهتمامك:", skip: "تخطَّ إلى المحتوى",
-    partners: "متاجر محلية شريكة", partnerTag: "شريك", order: "طلب مسبق / توصيل", restStop: "استراحة وتسوق", whyRest: "استراحة قريبة من محطتك",
+    partners: "لتجربة الأشياء المدينية", partnerTag: "شريك", order: "طلب مسبق / توصيل", restStop: "استراحة وتسوق", whyRest: "استراحة قريبة من محطتك",
     menuLang: "لغة القائمة", pickup: "طلب مسبق", pickupSub: "جاهز عند وصولك", delivery: "توصيل", deliverySub: "إلى فندقك", sar: "ر.س",
     yourOrder: "طلبك", sendOrder: "أرسل الطلب", orderSent: "تم إرسال طلبك", orderNo: "رقم الطلب",
     readyAt: "يجهز الساعة", showStaff: "اعرض هذه الشاشة للموظف", close: "إغلاق", qty: "الكمية", remove: "إنقاص", add: "زيادة",
@@ -292,13 +293,13 @@ const T = {
     parts: "parts", sec: "s", prev: "Previous part", next1: "Next part",
     textSize: "Text size", faq: "Common questions",
     plannerTitle: "Your day planner", plannerSub: "Pick your time and interests and we'll order the nearest landmarks.",
-    timeQ: "Time available", h2: "2 hours", h4: "4 hours", hFull: "Full day", interestsQ: "Your interests", startQ: "Start time", now: "Now", tomorrow: "Tomorrow 8:00 AM",
+    timeQ: "Time available", h2: "2 hours", h4: "4 hours", hFull: "Full day", interestsQ: "Your interests", dayQ: "Day of visit", startQ: "Start time", now: "Now", today: "Today", tomorrow: "Tomorrow",
     generate: "Create my route", thinking: ["Finding your location", "Calculating distances and travel times", "Ordering landmarks by distance and interest"],
     yourRoute: "Your suggested route", startTour: "Start the tour", edit: "Edit", walk: "walk", car: "by car", stops: "Stops", total: "Total", endAt: "Ends",
     closedSkip: "Closed when you'd arrive", tooFar: "Not enough time", none: "No landmark fits that time. Try more time or other interests.",
     stop: "Stop", next: "Next stop", endTour: "End tour", tourDone: "Your tour is complete",
     whyNear: "Closest to you", whyInterest: "Matches:", skip: "Skip to content",
-    partners: "Local partner shops", partnerTag: "Partner", order: "Pre-order / Delivery", restStop: "Rest & shop", whyRest: "A rest stop near your route",
+    partners: "Experience Madinah's local flavours", partnerTag: "Partner", order: "Pre-order / Delivery", restStop: "Rest & shop", whyRest: "A rest stop near your route",
     menuLang: "Menu language", pickup: "Pre-order", pickupSub: "Ready when you arrive", delivery: "Delivery", deliverySub: "To your hotel", sar: "SAR",
     yourOrder: "Your order", sendOrder: "Send order", orderSent: "Your order is sent", orderNo: "Order no.",
     readyAt: "Ready at", showStaff: "Show this screen to the staff", close: "Close", qty: "Quantity", remove: "Less", add: "More",
@@ -1015,7 +1016,7 @@ function OrderSheet({ shop, lang, t, arriveMin, onClose }) {
         <div className="flex items-center gap-3">
           <Illustration kind={shop.kind} className="w-14 h-14 rounded-xl shrink-0" />
           <div className="flex-1 min-w-0">
-            <p className="text-[12px] font-semibold text-leaf flex items-center gap-1"><Icon name="bag" size={13} />{t.partnerTag} · {shop.tag[lang]}</p>
+            <p className="text-[12px] font-semibold text-leaf flex items-center gap-1"><Icon name="bag" size={13} />{shop.tag[lang]}</p>
             <h2 className="font-display text-lg leading-snug">{shop.name[lang]}</h2>
           </div>
           <button onClick={onClose} className="w-10 h-10 rounded-full bg-sunk grid place-items-center shrink-0" aria-label={t.close}><Icon name="x" size={18} /></button>
@@ -1398,7 +1399,12 @@ function DriverSheet({ start, lang, t, signMode, ride, setRide, onSelf, onClose 
 function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signMode, planner, setPlanner }) {
   const [hours, setHours] = useState(4);
   const [interests, setInterests] = useState(["faith", "history"]);
-  const [startWhen, setStartWhen] = useState("now");
+  const nowMin = () => { const d = new Date(); return Math.ceil((d.getHours() * 60 + d.getMinutes()) / 15) * 15; };
+  const toHHMM = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+  const [dayOff, setDayOff] = useState(0); // 0 = today, 1 = tomorrow, ...
+  const [startTime, setStartTime] = useState(() => toHHMM(Math.min(nowMin(), 1425)));
+  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); return d; }), []);
+  const loc = lang === "ar" ? "ar-SA-u-ca-gregory" : "en-US";
   const [thinking, setThinking] = useState(false);
   const [step, setStep] = useState(0);
   const [sheet, setSheet] = useState(null); // null | "ask" | "accepted"
@@ -1406,11 +1412,13 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
   const setRide = (fn) => setPlanner((p) => ({ ...p, ride: typeof fn === "function" ? fn(p.ride) : fn }));
   const resultRef = useRef(null);
 
-  const nowMin = () => { const d = new Date(); return Math.ceil((d.getHours() * 60 + d.getMinutes()) / 15) * 15; };
   const generate = (e) => {
     e && e.preventDefault();
     setThinking(true); setStep(0);
-    const p = planRoute({ hours, interests, startMin: startWhen === "now" ? nowMin() : 480 });
+    const [hh, mm] = (startTime || "08:00").split(":").map(Number);
+    let startMin = hh * 60 + mm;
+    if (dayOff === 0) startMin = Math.max(startMin, nowMin()); // can't start in the past
+    const p = { ...planRoute({ hours, interests, startMin }), day: days[dayOff].getTime() };
     const fast = prefersReduced();
     [0, 1, 2].forEach((i) => setTimeout(() => setStep(i), fast ? 0 : i * 600));
     setTimeout(() => { setThinking(false); setPlanner({ plan: p, approved: false, ride: null }); setRoutePreview(p.stops.map((s) => s.site)); setTimeout(() => resultRef.current && resultRef.current.focus(), 50); }, fast ? 50 : 1900);
@@ -1427,7 +1435,7 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
     <main className="rise pb-4">
       <PageHead t={t} title={t.plannerTitle} sub={t.plannerSub} eyebrow={<span className="inline-flex items-center gap-1"><Icon name="sparkle" size={14} />AI</span>} />
       {!plan && (
-        <form onSubmit={generate} className="gutter grid gap-5">
+        <form onSubmit={generate} className="gutter grid grid-cols-1 gap-5">
           <fieldset>
             <legend className="text-sm font-bold mb-2">{t.timeQ}</legend>
             <div className="grid grid-cols-3 gap-2" role="radiogroup">
@@ -1441,10 +1449,23 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
             </div>
           </fieldset>
           <fieldset>
-            <legend className="text-sm font-bold mb-2">{t.startQ}</legend>
-            <div className="grid grid-cols-2 gap-2" role="radiogroup">
-              <Chip on={startWhen === "now"} onClick={() => setStartWhen("now")}>{t.now}</Chip>
-              <Chip on={startWhen === "tom"} onClick={() => setStartWhen("tom")}>{t.tomorrow}</Chip>
+            <legend className="text-sm font-bold mb-2">{t.dayQ}</legend>
+            <div className="scroll-x flex gap-2 -mx-4 px-4" role="radiogroup" aria-label={t.dayQ}>
+              {days.map((d, i) => (
+                <button key={i} type="button" role="radio" aria-checked={dayOff === i} onClick={() => setDayOff(i)}
+                  className={`shrink-0 w-[5.25rem] h-16 rounded-xl flex flex-col items-center justify-center leading-tight ${dayOff === i ? "bg-psoft text-primary ring-2 ring-primary" : "card text-ink"}`}>
+                  <span className="text-[12px] font-semibold">{i === 0 ? t.today : i === 1 ? t.tomorrow : d.toLocaleDateString(loc, { weekday: "long" })}</span>
+                  <span className="text-[15px] font-bold num">{d.toLocaleDateString(loc, { day: "numeric", month: "short" })}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend className="text-sm font-bold mb-2"><label htmlFor="start-time">{t.startQ}</label></legend>
+            <div className="flex gap-2">
+              <input id="start-time" type="time" step="900" value={startTime} onChange={(e) => setStartTime(e.target.value)}
+                className="card flex-1 h-12 px-3 text-[16px] font-bold num text-ink bg-surface border-0 outline-none focus:ring-2 focus:ring-primary" />
+              {dayOff === 0 && <Chip on={false} onClick={() => setStartTime(toHHMM(nowMin()))}>{t.now}</Chip>}
             </div>
           </fieldset>
           <button type="submit" disabled={thinking} className="btn btn-accent disabled:opacity-80"><Icon name="sparkle" size={18} />{t.generate}</button>
@@ -1463,7 +1484,10 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
       {plan && (
         <section className="gutter grid gap-4" aria-labelledby="route-h">
           <div className="flex items-center justify-between">
-            <h2 id="route-h" ref={resultRef} tabIndex={-1} className="text-base font-bold outline-none">{t.yourRoute}</h2>
+            <div>
+              <h2 id="route-h" ref={resultRef} tabIndex={-1} className="text-base font-bold outline-none">{t.yourRoute}</h2>
+              {plan.day && <p className="text-[12px] text-muted num">{new Date(plan.day).toLocaleDateString(lang === "ar" ? "ar-SA-u-ca-gregory" : "en-US", { weekday: "long", day: "numeric", month: "long" })} · {fmtTime(plan.startMin, lang)}</p>}
+            </div>
             <button onClick={() => { setPlanner({ plan: null, approved: false, ride: null }); setRoutePreview(null); }} className="h-9 px-3 rounded-lg bg-sunk text-[13px] font-semibold">{t.edit}</button>
           </div>
           {plan.stops.length === 0 ? (
