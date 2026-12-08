@@ -1,46 +1,49 @@
 <title>إشارة | Esharah</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='23' fill='%23A8502F'/%3E%3Cpath d='M41 68L50 90L59 68Z' fill='%23F3E8D6'/%3E%3Cpolygon points='50,14 57,30 73,27 70,43 86,50 70,57 73,73 57,70 50,86 43,70 27,73 30,57 14,50 30,43 27,27 43,30' transform='translate(0,-6) scale(1) ' fill='%23F3E8D6'/%3E%3Ccircle cx='50' cy='44' r='7' fill='%23A8502F'/%3E%3C/svg%3E">
 <style>
 /* Layout: mobile-first app shell (max 30rem), sticky top bar, full-bleed map, bottom action dock.
    Every colour is an RGB triplet so Tailwind can apply opacity. */
-/* Palette taken from Suha's reference poster (Taibah tourism hackathon):
-   teal band #00565C, sand #E6E0CB, gold #E0AE2C, leaf green #3FA963, sky #5ABAE0, basalt stone #9C826C. */
+/* Brand identity «طين وسماء» (دليل الهوية): burnt clay #A8502F, sky #7FA7C4, cream #F3E8D6,
+   harra brown #3A2418, white cards. No green. Type: IBM Plex Sans Arabic (Medium for headings, Regular for text). */
 :root{
-  --c-bg:236 231 214; --c-surface:250 248 241; --c-sunk:228 222 203;
-  --c-ink:30 49 50; --c-muted:92 104 98; --c-line:214 206 184;
-  --c-primary:0 86 92; --c-on-primary:255 255 255; --c-primary-soft:198 210 186;
-  --c-accent:224 174 44; --c-on-accent:30 49 50; --c-accent-soft:244 228 180;
-  --c-leaf:31 122 69;
-  --c-map:229 224 204; --c-map-road:252 250 243; --c-map-hill:176 154 132; --c-map-wadi:180 205 176;
-  --c-user:42 150 200;
-  --shadow:0 1px 2px rgb(30 49 50 / .05),0 4px 14px rgb(30 49 50 / .07);
-  --f-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --c-bg:243 232 214; --c-surface:255 253 249; --c-sunk:236 224 205;
+  --c-ink:58 36 24; --c-muted:110 101 92; --c-line:227 214 196;
+  --c-primary:168 80 47; --c-on-primary:255 255 255; --c-primary-soft:244 222 208;
+  --c-accent:127 167 196; --c-on-accent:58 36 24; --c-accent-soft:221 233 242;
+  --c-leaf:122 52 24;
+  --c-map:238 227 208; --c-map-road:253 249 241; --c-map-hill:196 158 128; --c-map-wadi:178 204 222;
+  --c-user:62 120 166;
+  --shadow:0 1px 2px rgb(58 36 24 / .05),0 4px 14px rgb(58 36 24 / .08);
+  --f-display:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
   --f-body:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --c-bg:12 28 29; --c-surface:20 40 41; --c-sunk:26 50 51;
-  --c-ink:236 233 220; --c-muted:160 172 164; --c-line:42 66 66;
-  --c-primary:74 186 178; --c-on-primary:6 28 29; --c-primary-soft:24 66 62;
-  --c-accent:232 182 35; --c-on-accent:30 30 20; --c-accent-soft:62 52 22;
-  --c-leaf:96 201 132;
-  --c-map:22 44 44; --c-map-road:44 70 69; --c-map-hill:74 62 50; --c-map-wadi:30 72 56;
-  --c-user:90 186 224; --shadow:0 1px 2px rgb(0 0 0 / .3),0 4px 14px rgb(0 0 0 / .25); color-scheme:dark;
+  --c-bg:30 21 16; --c-surface:44 32 25; --c-sunk:56 41 32;
+  --c-ink:243 232 214; --c-muted:180 165 150; --c-line:76 58 46;
+  --c-primary:214 128 90; --c-on-primary:30 18 12; --c-primary-soft:84 46 31;
+  --c-accent:140 180 210; --c-on-accent:24 20 18; --c-accent-soft:40 56 70;
+  --c-leaf:224 156 120;
+  --c-map:40 29 22; --c-map-road:68 52 41; --c-map-hill:92 66 50; --c-map-wadi:50 72 92;
+  --c-user:127 167 196; --shadow:0 1px 2px rgb(0 0 0 / .3),0 4px 14px rgb(0 0 0 / .25); color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --c-bg:12 28 29; --c-surface:20 40 41; --c-sunk:26 50 51;
-  --c-ink:236 233 220; --c-muted:160 172 164; --c-line:42 66 66;
-  --c-primary:74 186 178; --c-on-primary:6 28 29; --c-primary-soft:24 66 62;
-  --c-accent:232 182 35; --c-on-accent:30 30 20; --c-accent-soft:62 52 22;
-  --c-leaf:96 201 132;
-  --c-map:22 44 44; --c-map-road:44 70 69; --c-map-hill:74 62 50; --c-map-wadi:30 72 56;
-  --c-user:90 186 224; --shadow:0 1px 2px rgb(0 0 0 / .3),0 4px 14px rgb(0 0 0 / .25); color-scheme:dark;
+  --c-bg:30 21 16; --c-surface:44 32 25; --c-sunk:56 41 32;
+  --c-ink:243 232 214; --c-muted:180 165 150; --c-line:76 58 46;
+  --c-primary:214 128 90; --c-on-primary:30 18 12; --c-primary-soft:84 46 31;
+  --c-accent:140 180 210; --c-on-accent:24 20 18; --c-accent-soft:40 56 70;
+  --c-leaf:224 156 120;
+  --c-map:40 29 22; --c-map-road:68 52 41; --c-map-hill:92 66 50; --c-map-wadi:50 72 92;
+  --c-user:127 167 196; --shadow:0 1px 2px rgb(0 0 0 / .3),0 4px 14px rgb(0 0 0 / .25); color-scheme:dark;
 }
 html,body{height:100%}
 body{background:rgb(var(--c-bg));color:rgb(var(--c-ink));font-family:var(--f-body);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:rgb(var(--c-surface))}
-.font-display{font-family:var(--f-display)}
+.font-display{font-family:var(--f-display);font-weight:600}
+@keyframes drive{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.sheet-in{animation:rise .3s ease-out both}
 h1,h2,h3{text-wrap:balance}
 .gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 :focus-visible{outline:3px solid rgb(var(--c-accent));outline-offset:2px;border-radius:10px}
@@ -183,6 +186,69 @@ const INTERESTS = [
   { id: "nature", ar: "طبيعة ومزارع", en: "Nature & farms" },
 ];
 
+/* ───────────── Partner shops (تجريبية) ─────────────
+   Local Madinah shops. Locations, menus and prices are demo data. */
+const PARTNERS = [
+  {
+    id: "akaai", kind: "sweets", partner: true, lat: 24.4598, lng: 39.6028, visit: 20, open: [420, 1380],
+    name: { ar: "العكعي", en: "Al-Akaai" },
+    tag: { ar: "تمور وحلويات مدينية", en: "Madinah dates & sweets" },
+    hours: { ar: "٧:٠٠ ص – ١١:٠٠ م (تجريبي)", en: "7:00 AM – 11:00 PM (sample)" },
+    menu: [
+      { id: "ajwa", emoji: "🌴", price: 35, gloss: ["تمر", "عجوة", "علبة"], name: { ar: "تمر عجوة", en: "Ajwa dates", ur: "عجوہ کھجور", id: "Kurma Ajwa", tr: "Acve hurması", fr: "Dattes Ajwa" } },
+      { id: "maamoul", emoji: "🍪", price: 20, gloss: ["معمول", "تمر", "حلو"], name: { ar: "معمول بالتمر", en: "Date maamoul", ur: "کھجور معمول", id: "Kue maamoul kurma", tr: "Hurmalı mamul", fr: "Maamoul aux dattes" } },
+      { id: "box", emoji: "🎁", price: 60, gloss: ["هدية", "علبة", "تمر"], name: { ar: "علبة هدية", en: "Gift box", ur: "تحفہ ڈبہ", id: "Kotak hadiah", tr: "Hediye kutusu", fr: "Coffret cadeau" } },
+      { id: "water", emoji: "💧", price: 3, gloss: ["ماء", "بارد"], name: { ar: "ماء بارد", en: "Cold water", ur: "ٹھنڈا پانی", id: "Air dingin", tr: "Soğuk su", fr: "Eau fraîche" } },
+    ],
+  },
+  {
+    id: "suwaiq", kind: "cup", partner: true, lat: 24.4478, lng: 39.6150, visit: 20, open: [360, 1410],
+    name: { ar: "سويق", en: "Suwaiq" },
+    tag: { ar: "مشروبات مدينية تقليدية", en: "Traditional Madinah drinks" },
+    hours: { ar: "٦:٠٠ ص – ١١:٣٠ م (تجريبي)", en: "6:00 AM – 11:30 PM (sample)" },
+    menu: [
+      { id: "suwaiq", emoji: "🥤", price: 12, gloss: ["سويق", "بارد", "كوب"], name: { ar: "سويق بارد", en: "Cold suwaiq", ur: "ٹھنڈا سویق", id: "Suwaiq dingin", tr: "Soğuk süveyk", fr: "Suwaiq frais" } },
+      { id: "sobia", emoji: "🧃", price: 10, gloss: ["سوبيا", "كوب"], name: { ar: "سوبيا", en: "Sobia", ur: "سوبیا", id: "Sobia", tr: "Sobya", fr: "Sobia" } },
+      { id: "qahwa", emoji: "☕", price: 8, gloss: ["قهوة", "عربي", "حار"], name: { ar: "قهوة عربية", en: "Arabic coffee", ur: "عربی قہوہ", id: "Kopi Arab", tr: "Arap kahvesi", fr: "Café arabe" } },
+      { id: "dates", emoji: "🌴", price: 6, gloss: ["تمر", "قليل"], name: { ar: "تمر مع القهوة", en: "Dates with coffee", ur: "قہوے کے ساتھ کھجور", id: "Kurma pendamping", tr: "Kahve yanı hurma", fr: "Dattes avec le café" } },
+    ],
+  },
+  {
+    id: "talbina", kind: "bowl", partner: true, lat: 24.4880, lng: 39.6105, visit: 25, open: [360, 1320],
+    name: { ar: "تلبينة المدينة", en: "Talbina Al-Madinah" },
+    tag: { ar: "تلبينة وأكلات خفيفة", en: "Talbina & light bites" },
+    hours: { ar: "٦:٠٠ ص – ١٠:٠٠ م (تجريبي)", en: "6:00 AM – 10:00 PM (sample)" },
+    menu: [
+      { id: "talbina", emoji: "🥣", price: 15, gloss: ["تلبينة", "حار", "صحن"], name: { ar: "تلبينة بالعسل", en: "Talbina with honey", ur: "شہد والی تلبینہ", id: "Talbina madu", tr: "Ballı telbine", fr: "Talbina au miel" } },
+      { id: "talbinaDates", emoji: "🍯", price: 17, gloss: ["تلبينة", "تمر"], name: { ar: "تلبينة بالتمر", en: "Talbina with dates", ur: "کھجور والی تلبینہ", id: "Talbina kurma", tr: "Hurmalı telbine", fr: "Talbina aux dattes" } },
+      { id: "bread", emoji: "🫓", price: 7, gloss: ["خبز", "تميس"], name: { ar: "خبز تميس", en: "Tamees bread", ur: "تمیس روٹی", id: "Roti tamees", tr: "Temis ekmeği", fr: "Pain tamees" } },
+      { id: "tea", emoji: "🍵", price: 5, gloss: ["شاي", "حار", "كوب"], name: { ar: "شاي بالنعناع", en: "Mint tea", ur: "پودینے کی چائے", id: "Teh mint", tr: "Naneli çay", fr: "Thé à la menthe" } },
+    ],
+  },
+];
+const PLACES = [...SITES, ...PARTNERS];
+const findPlace = (id) => PLACES.find((p) => p.id === id);
+
+/* Languages the visitor can pick for shop menus and silent driver messages. */
+const WORLD_LANGS = [["ar", "العربية"], ["en", "English"], ["ur", "اردو"], ["id", "Bahasa"], ["tr", "Türkçe"], ["fr", "Français"]];
+const RTL_LANGS = ["ar", "ur"];
+
+/* Silent driver messages: shown in the visitor's language with the Arabic line the driver reads. */
+const QUICK_MSGS = [
+  { id: "here", emoji: "📍", ar: "أنا في نقطة الالتقاء الآن", en: "I'm at the pickup point now", ur: "میں ابھی ملاقات کی جگہ پر ہوں", id: "Saya sudah di titik jemput", tr: "Şu an buluşma noktasındayım", fr: "Je suis au point de rendez-vous" },
+  { id: "wait", emoji: "⏳", ar: "انتظرني ١٠ دقائق من فضلك", en: "Please wait 10 minutes for me", ur: "براہ کرم ۱۰ منٹ انتظار کریں", id: "Tolong tunggu 10 menit", tr: "Lütfen 10 dakika bekleyin", fr: "Attendez-moi 10 minutes, svp" },
+  { id: "next", emoji: "➡️", ar: "لننتقل إلى المحطة التالية", en: "Let's go to the next stop", ur: "اگلے پڑاؤ پر چلیں", id: "Ayo ke tempat berikutnya", tr: "Sonraki durağa gidelim", fr: "Allons à l'arrêt suivant" },
+  { id: "deaf", emoji: "🤟", ar: "أنا أصم، تواصل معي بالكتابة فقط", en: "I'm Deaf, please message me in writing", ur: "میں بہرا ہوں، صرف تحریری پیغام بھیجیں", id: "Saya tuli, mohon kirim pesan tertulis", tr: "İşitme engelliyim, lütfen yazarak iletişim kurun", fr: "Je suis sourd, écrivez-moi s'il vous plaît" },
+  { id: "where", emoji: "🚗", ar: "أين أنت الآن؟", en: "Where are you now?", ur: "آپ اس وقت کہاں ہیں؟", id: "Anda di mana sekarang?", tr: "Şu an neredesiniz?", fr: "Où êtes-vous ?" },
+];
+const DRIVER_REPLY = { ar: "تمام، وصلت الرسالة 👍", en: "OK, got it 👍", ur: "ٹھیک ہے، پیغام مل گیا 👍", id: "Baik, pesan diterima 👍", tr: "Tamam, mesaj alındı 👍", fr: "D'accord, bien reçu 👍" };
+
+/* Demo drivers per vehicle class. Requests only go to drivers in the chosen class. */
+const DRIVERS = {
+  sedan: { name: { ar: "عبدالله الحربي", en: "Abdullah Alharbi" }, car: { ar: "تويوتا كامري · سيدان صغيرة", en: "Toyota Camry · small sedan" }, seats: 4, plate: { ar: "ح ب د ٤٨٢١", en: "4821 H B D" }, rating: 4.9, eta: 6 },
+  family: { name: { ar: "سلمان الجهني", en: "Salman Aljohani" }, car: { ar: "جي إم سي يوكن · عائلية كبيرة SUV", en: "GMC Yukon · large family SUV" }, seats: 7, plate: { ar: "م ر ط ٧٣٥٩", en: "7359 M R T" }, rating: 4.8, eta: 9 },
+};
+
 const T = {
   ar: {
     langBtn: "English", langShort: "EN", signMode: "الإشارة", signOn: "وضع لغة الإشارة مفعّل",
@@ -206,6 +272,15 @@ const T = {
     closedSkip: "مغلق وقت وصولك", tooFar: "لا يكفي الوقت", none: "لا يوجد معلم يناسب الوقت المتاح. جرّب وقتًا أطول أو اهتمامات أخرى.",
     stop: "المحطة", next: "المحطة التالية", endTour: "إنهاء الجولة", tourDone: "انتهت جولتك، تقبّل الله منك",
     whyNear: "الأقرب لموقعك", whyInterest: "يناسب اهتمامك:", skip: "تخطَّ إلى المحتوى",
+    partners: "متاجر محلية شريكة", partnerTag: "شريك", order: "طلب مسبق / توصيل", restStop: "استراحة وتسوق", whyRest: "استراحة قريبة من محطتك",
+    menuLang: "لغة القائمة", pickup: "طلب مسبق", pickupSub: "جاهز عند وصولك", delivery: "توصيل", deliverySub: "إلى فندقك", sar: "ر.س",
+    yourOrder: "طلبك", addItems: "اختر بالصور، بدون كتابة", sendOrder: "أرسل الطلب", orderSent: "تم إرسال طلبك", orderNo: "رقم الطلب",
+    readyAt: "يجهز الساعة", showStaff: "اعرض هذه الشاشة للموظف", close: "إغلاق", signItem: "شاهد بالإشارة", qty: "الكمية", remove: "إنقاص", add: "زيادة",
+    approve: "اعتماد الجدول", approved: "تم اعتماد جدولك", driverQ: "هل ترغب بسائق خاص يرافقك طوال هذا الجدول؟", yes: "نعم", noSelf: "لا، سأتنقل بنفسي",
+    visitType: "نوع الزيارة", solo: "فرد / شخصين", soloCar: "سيارة سيدان صغيرة", group: "عائلة / مجموعة", groupCar: "سيارة عائلية كبيرة SUV / Van",
+    sendDrivers: "إرسال الطلب للسائقين", sending: "جاري إرسال جدولك السياحي لسائقي الفئة المختارة فقط...", accepted: "تم قبول طلبك",
+    driver: "سائقك", plate: "رقم اللوحة", carType: "السيارة", arrivesIn: "يصل خلال", min: "د", silent: "تواصل صامت", silentSub: "رسائل جاهزة تصل للسائق مترجمة للعربية",
+    driverSees: "يقرأها السائق:", seats: "مقاعد", selfNote: "تنقّل بنفسك. الطرق والأوقات في جدولك.", withDriver: "مع سائقك", cancel: "إلغاء",
   },
   en: {
     langBtn: "العربية", langShort: "ع", signMode: "Sign", signOn: "Sign language mode on",
@@ -229,6 +304,15 @@ const T = {
     closedSkip: "Closed when you'd arrive", tooFar: "Not enough time", none: "No landmark fits that time. Try more time or other interests.",
     stop: "Stop", next: "Next stop", endTour: "End tour", tourDone: "Your tour is complete",
     whyNear: "Closest to you", whyInterest: "Matches:", skip: "Skip to content",
+    partners: "Local partner shops", partnerTag: "Partner", order: "Pre-order / Delivery", restStop: "Rest & shop", whyRest: "A rest stop near your route",
+    menuLang: "Menu language", pickup: "Pre-order", pickupSub: "Ready when you arrive", delivery: "Delivery", deliverySub: "To your hotel", sar: "SAR",
+    yourOrder: "Your order", addItems: "Pick by picture, no typing", sendOrder: "Send order", orderSent: "Your order is sent", orderNo: "Order no.",
+    readyAt: "Ready at", showStaff: "Show this screen to the staff", close: "Close", signItem: "Watch in sign", qty: "Quantity", remove: "Less", add: "More",
+    approve: "Approve schedule", approved: "Your schedule is approved", driverQ: "Would you like a private driver for this whole schedule?", yes: "Yes", noSelf: "No, I'll get around myself",
+    visitType: "Who is travelling?", solo: "Solo / two people", soloCar: "Small sedan", group: "Family / group", groupCar: "Large family car (SUV / Van)",
+    sendDrivers: "Send request to drivers", sending: "Sending your tour schedule to drivers in the chosen class only...", accepted: "Your request was accepted",
+    driver: "Your driver", plate: "Plate", carType: "Car", arrivesIn: "Arrives in", min: "min", silent: "Silent chat", silentSub: "Ready messages, translated to Arabic for the driver",
+    driverSees: "Driver reads:", seats: "seats", selfNote: "Travel on your own. Routes and times are in your schedule.", withDriver: "with your driver", cancel: "Cancel",
   },
 };
 
@@ -261,7 +345,8 @@ function planRoute({ hours, interests, startMin }) {
   const budget = hours * 60;
   let pool = SITES.filter((s) => !interests.length || s.interests.some((i) => interests.includes(i)));
   const stops = [], skipped = [];
-  let pos = USER_POS, t = startMin, used = 0;
+  let pos = USER_POS, t = startMin, used = 0, sinceRest = 0;
+  const rests = [];
   while (pool.length) {
     const ranked = pool.map((s) => ({ s, tr: travel(pos, s) })).sort((a, b) => a.tr.mins - b.tr.mins);
     let picked = null;
@@ -276,6 +361,19 @@ function planRoute({ hours, interests, startMin }) {
     stops.push({ site: picked.s, leg: picked.tr, arrive, leave: arrive + picked.s.visit, first: stops.length === 0 });
     used += picked.tr.mins + picked.s.visit; t = arrive + picked.s.visit; pos = picked.s;
     pool = pool.filter((x) => x !== picked.s);
+    sinceRest++;
+    // Rest/shopping stop: after the first landmark, then after every two more, pick the nearest open partner shop.
+    if ((sinceRest >= 2 || (rests.length === 0 && sinceRest >= 1))) {
+      const shop = PARTNERS.filter((p) => !rests.includes(p))
+        .map((p) => ({ s: p, tr: travel(pos, p) }))
+        .filter((c) => isOpen(c.s, t + c.tr.mins) && used + c.tr.mins + c.s.visit <= budget)
+        .sort((a, b) => a.tr.mins - b.tr.mins)[0];
+      if (shop) {
+        const a2 = t + shop.tr.mins;
+        stops.push({ site: shop.s, leg: shop.tr, arrive: a2, leave: a2 + shop.s.visit, rest: true });
+        used += shop.tr.mins + shop.s.visit; t = a2 + shop.s.visit; pos = shop.s; rests.push(shop.s); sinceRest = 0;
+      }
+    }
   }
   return { stops, skipped, startMin, endMin: t, used };
 }
@@ -326,7 +424,18 @@ function Illustration({ kind, className = "" }) {
       <ellipse cx="160" cy="112" rx="46" ry="12" fill={P} opacity=".5" />
       <path d="M126 112V76h68v36M120 76h80" fill="none" stroke={A} strokeWidth="4" />
     </g>),
-  }[kind];
+  }[kind] || (<g>
+      <rect x="70" y="70" width="180" height="90" fill={S} stroke={L} />
+      {Array.from({ length: 6 }, (_, i) => <path key={i} d={`M${70 + i * 30} 62h30v14a15 15 0 0 1-30 0z`} fill={i % 2 ? S : P} stroke={P} strokeWidth="1.5" />)}
+      <rect x="66" y="54" width="188" height="10" rx="2" fill={P} />
+      <rect x="92" y="100" width="56" height="60" rx="4" fill={A} opacity=".55" />
+      <rect x="166" y="98" width="62" height="36" rx="4" fill={A} opacity=".35" stroke={L} />
+      <g transform="translate(197 116)" fill="none" stroke={P} strokeWidth="2.5" strokeLinecap="round">
+        {kind === "cup" && <path d="M-9-8h16v8a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM7-5h3a3 3 0 0 1 0 6H7" />}
+        {kind === "bowl" && <path d="M-13-3h26a13 13 0 0 1-26 0zM-5-9c0-2 2-2 2-5M4-9c0-2 2-2 2-5" />}
+        {kind === "sweets" && <path d="M-12-6h24l-2 13h-20zM-6 0h12" />}
+      </g>
+    </g>);
   return (
     <svg viewBox="0 0 320 160" className={className} role="img" aria-hidden="true" preserveAspectRatio="xMidYMax slice">
       {sky}<rect width="320" height="160" fill={`url(#sky-${kind})`} />{body}
@@ -360,12 +469,38 @@ const ICONS = {
   mountain: "M3 20l6-10 4 6 3-4 5 8z",
   museum: "M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18",
   well: "M5 10h14M7 10v10h10V10M8 10V5h8v5M12 5V3",
+  sweets: "M4 9h16l-1.5 11h-13zM4 9l2-5h12l2 5M9 13h6",
+  cup: "M5 8h11v6a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 2.5c-.6 1 .6 2 0 3M12 2.5c-.6 1 .6 2 0 3",
+  bowl: "M3 11h18a9 9 0 0 1-18 0zM8 20h8M9 7c0-1.5 1.5-1.5 1.5-3M13.5 7c0-1.5 1.5-1.5 1.5-3",
+  bag: "M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2",
+  chat: "M4 5h16v11H9l-5 4z M8 10h8M8 13h5",
+  user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+  users: "M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6 6 0 0 1 3.5 6",
+  send: "M4 12l16-8-6 16-3-6zM11 14l9-10",
+  star: "M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",
+  x: "M6 6l12 12M18 6 6 18",
+  plus: "M12 5v14M5 12h14",
+  minus: "M5 12h14",
+  calendar: "M4 6h16v15H4zM4 10h16M8 3v4M16 3v4M8.5 15l2.5 2.5 4.5-5",
 };
 function Icon({ name, size = 20, className = "", fill = false }) {
   const flip = ["back", "chev"].includes(name) ? " rtl:-scale-x-100" : "";
   return (
     <svg viewBox="0 0 24 24" width={size} height={size} className={className + flip} aria-hidden="true" focusable="false"
       fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={ICONS[name]} /></svg>
+  );
+}
+/* Rawshan star logo (دليل الهوية): 8-point star, inner line drawing a second star, lower point as a location pin. */
+const starPts = (cx, cy, R) => Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? R * 0.72 : R, a = (Math.PI / 8) * i - Math.PI / 2; return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+const STAR_OUT = starPts(50, 46, 40), STAR_IN = starPts(50, 46, 25);
+function Logo({ size = 28, color = "currentColor", line = "rgb(var(--c-surface))", simple = false }) {
+  return (
+    <svg viewBox="0 0 100 120" width={Math.round(size * 0.83)} height={size} aria-hidden="true" focusable="false">
+      <path d="M33 78L50 116L67 78Z" fill={color} />
+      <polygon points={STAR_OUT} fill={color} />
+      {!simple && <polygon points={STAR_IN} fill="none" stroke={line} strokeWidth="3" />}
+      <circle cx="50" cy="46" r="8" fill={line} />
+    </svg>
   );
 }
 function PlayGlyph({ playing, size = 20 }) {
@@ -421,16 +556,17 @@ function CityMap({ lang, t, onPick, route, selected }) {
       <div className="absolute" style={{ left: `${(ux / MW) * 100}%`, top: `${(uy / MH) * 100}%`, transform: "translate(-50%,-50%)" }}>
         <span className="relative block w-4 h-4 rounded-full bg-user border-[3px] border-white shadow pulse" role="img" aria-label={t.you}></span>
       </div>
-      {SITES.map((s) => {
+      {PLACES.map((s) => {
         const [x, y] = proj(s.lat, s.lng);
         const idx = route ? route.findIndex((r) => r.id === s.id) : -1;
         const on = selected === s.id;
         return (
           <button key={s.id} onClick={() => onPick(s.id)} className="absolute group flex flex-col items-center"
             style={{ left: `${(x / MW) * 100}%`, top: `${(y / MH) * 100}%`, transform: "translate(-50%,-100%)", zIndex: on ? 5 : 1 }}
-            aria-label={`${s.name[lang]}، ${fmtNum(distKm(USER_POS, s), lang)} ${t.km}`} aria-pressed={on}>
-            <span className={`relative grid place-items-center w-10 h-10 rounded-full shadow-md transition-transform group-hover:scale-110 ${on ? "bg-primary text-onprimary scale-110" : "bg-surface text-primary"}`}>
+            aria-label={`${s.name[lang]}${s.partner ? ` (${t.partnerTag})` : ""}، ${fmtNum(distKm(USER_POS, s), lang)} ${t.km}`} aria-pressed={on}>
+            <span className={`relative grid place-items-center w-10 h-10 ${s.partner ? "rounded-xl ring-2 ring-accent" : "rounded-full"} shadow-md transition-transform group-hover:scale-110 ${on ? "bg-primary text-onprimary scale-110" : s.partner ? "bg-asoft text-primary" : "bg-surface text-primary"}`}>
               <Icon name={s.kind} size={20} />
+              {s.partner && idx < 0 && <span className="absolute -top-1.5 -end-1.5 w-4 h-4 rounded-full bg-primary text-onprimary grid place-items-center" aria-hidden="true"><Icon name="bag" size={10} /></span>}
               {idx >= 0 && <span className="absolute -top-1 -end-1 w-5 h-5 rounded-full bg-accent text-onaccent text-[11px] font-bold grid place-items-center num">{fmtNum(idx + 1, lang)}</span>}
             </span>
             <span className={`w-0 h-0 border-x-[5px] border-x-transparent border-t-[7px] ${on ? "border-t-primary" : "border-t-surface"}`}></span>
@@ -735,9 +871,9 @@ function TopBar({ lang, setLang, signMode, setSignMode, t, onHome }) {
     <header className="sticky z-40 bg-surface border-b border-line" style={{ top: "env(safe-area-inset-top,0px)" }}>
       <div className="gutter flex items-center gap-2 h-14">
         <button onClick={onHome} className="flex items-center gap-2 me-auto" aria-label={lang === "ar" ? "إشارة، الرئيسية" : "Esharah, home"}>
-          <span className="grid place-items-center w-8 h-8 rounded-lg bg-primary text-onprimary"><Icon name="hand" size={18} /></span>
+          <span className="grid place-items-center w-9 h-9 rounded-[23%] bg-primary"><Logo size={26} color="rgb(var(--c-bg))" line="rgb(var(--c-primary))" /></span>
           <span className="flex flex-col items-start leading-none gap-0.5">
-            <span className="font-display font-bold text-base">{lang === "ar" ? "إشارة" : "Esharah"}</span>
+            <span className="font-display text-base">{lang === "ar" ? "إشارة" : "Esharah"}</span>
             <span className="text-[10px] text-muted font-semibold tracking-wide">{lang === "ar" ? "Esharah" : "إشارة"}</span>
           </span>
         </button>
@@ -805,8 +941,157 @@ function SiteRow({ s, lang, t, onClick }) {
   );
 }
 
+/* ───────────── Bottom sheet ───────────── */
+function Sheet({ label, onClose, children, dismissable = true }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const prev = document.activeElement;
+    const el = ref.current; el && el.focus();
+    const onKey = (e) => { if (e.key === "Escape" && dismissable) onClose(); };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; prev && prev.focus && prev.focus(); };
+  }, [dismissable]);
+  return ReactDOM.createPortal(
+    <div className="fixed inset-0 z-50 flex items-end justify-center">
+      <div className="absolute inset-0 bg-black/45" onClick={() => dismissable && onClose()} aria-hidden="true"></div>
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-label={label}
+        className="sheet-in relative w-full max-w-[30rem] max-h-[92vh] overflow-y-auto bg-bg rounded-t-3xl shadow-2xl outline-none"
+        style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom,0px))" }}>
+        <div className="sticky top-0 z-10 flex justify-center pt-2 pb-1 bg-bg"><span className="w-10 h-1.5 rounded-full bg-line" aria-hidden="true"></span></div>
+        {children}
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+function LangChips({ value, onChange, label }) {
+  return (
+    <div className="scroll-x flex gap-1.5" role="radiogroup" aria-label={label}>
+      {WORLD_LANGS.map(([id, name]) => (
+        <button key={id} role="radio" aria-checked={value === id} onClick={() => onChange(id)} lang={id}
+          className={`shrink-0 h-9 px-3 rounded-full text-[13px] font-semibold ${value === id ? "bg-ink text-bg" : "bg-surface text-ink ring-1 ring-line"}`}>{name}</button>
+      ))}
+    </div>
+  );
+}
+
+/* ───────────── Partner order sheet (demo) ───────────── */
+function OrderSheet({ shop, lang, t, signMode, arriveMin, onClose }) {
+  const [mlang, setMlang] = useState(lang);
+  const [mode, setMode] = useState("pickup");
+  const [cart, setCart] = useState({});
+  const [signFor, setSignFor] = useState(null);
+  const [sent, setSent] = useState(null);
+  const items = shop.menu.filter((m) => cart[m.id]);
+  const total = items.reduce((a, m) => a + m.price * cart[m.id], 0);
+  const count = items.reduce((a, m) => a + cart[m.id], 0);
+  const bump = (id, d) => setCart((c) => ({ ...c, [id]: Math.max(0, Math.min(9, (c[id] || 0) + d)) }));
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+  const readyMin = arriveMin != null ? arriveMin : Math.ceil((nowMin() + (mode === "delivery" ? 35 : 15)) / 5) * 5;
+  const signItem = signFor && shop.menu.find((m) => m.id === signFor);
+  const dir = RTL_LANGS.includes(mlang) ? "rtl" : "ltr";
+
+  if (sent) return (
+    <Sheet label={t.orderSent} onClose={onClose}>
+      <div className="gutter grid gap-4 pb-2">
+        <div className="text-center pt-2">
+          <span className="mx-auto grid place-items-center w-14 h-14 rounded-full bg-primary text-onprimary"><Icon name="check" size={28} /></span>
+          <h2 className="mt-2 font-display text-xl">{t.orderSent}</h2>
+          <p className="text-sm text-muted num">{t.orderNo} {fmtNum(sent, lang)} · {mode === "pickup" ? t.pickup : t.delivery} · {t.readyAt} {fmtTime(readyMin, lang)}</p>
+        </div>
+        <div className="card p-4" lang="ar" dir="rtl">
+          <p className="text-[12px] font-semibold text-muted flex items-center gap-1"><Icon name="doc" size={14} />{t.showStaff}</p>
+          <p className="mt-1 text-[13px] font-bold text-primary">{shop.name.ar} · {mode === "pickup" ? "طلب مسبق" : "توصيل"} · رقم {fmtNum(sent, "ar")}</p>
+          <ul className="mt-2 grid gap-2">
+            {items.map((m) => (
+              <li key={m.id} className="flex items-center gap-3 text-[20px] font-bold">
+                <span className="text-3xl" aria-hidden="true">{m.emoji}</span><span className="flex-1">{m.name.ar}</span><span className="num">× {fmtNum(cart[m.id], "ar")}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button onClick={onClose} className="btn btn-primary">{t.close}</button>
+      </div>
+    </Sheet>
+  );
+
+  return (
+    <Sheet label={`${t.order}: ${shop.name[lang]}`} onClose={onClose}>
+      <div className="gutter grid grid-cols-1 gap-4">
+        <div className="flex items-center gap-3">
+          <Illustration kind={shop.kind} className="w-14 h-14 rounded-xl shrink-0" />
+          <div className="flex-1 min-w-0">
+            <p className="text-[12px] font-semibold text-leaf flex items-center gap-1"><Icon name="bag" size={13} />{t.partnerTag} · {shop.tag[lang]}</p>
+            <h2 className="font-display text-lg leading-snug">{shop.name[lang]}</h2>
+          </div>
+          <button onClick={onClose} className="w-10 h-10 rounded-full bg-sunk grid place-items-center shrink-0" aria-label={t.close}><Icon name="x" size={18} /></button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.order}>
+          {[["pickup", "bag", t.pickup, arriveMin != null ? `${t.readyAt} ${fmtTime(arriveMin, lang)}` : t.pickupSub], ["delivery", "car", t.delivery, t.deliverySub]].map(([id, ic, l, sub]) => (
+            <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)}
+              className={`rounded-2xl p-3 flex items-center gap-2.5 text-start ${mode === id ? "bg-primary text-onprimary shadow-md" : "card text-ink"}`}>
+              <Icon name={ic} size={26} /><span className="min-w-0"><span className="block text-sm font-bold">{l}</span><span className="block text-[11px] opacity-80 num">{sub}</span></span>
+            </button>
+          ))}
+        </div>
+
+        <div className="grid grid-cols-1 gap-1.5">
+          <p className="text-[12px] font-semibold text-muted flex items-center gap-1"><Icon name="globe" size={14} />{t.menuLang}</p>
+          <LangChips value={mlang} onChange={setMlang} label={t.menuLang} />
+        </div>
+
+        {signMode && signItem && (
+          <div className="relative">
+            <SignPlayer key={signItem.id + lang} lang={lang} t={t} autoplay
+              site={{ id: signItem.id, gloss: { ar: [signItem.gloss] }, summary: { ar: [signItem.name.ar], en: [signItem.name.en] } }} />
+          </div>
+        )}
+
+        <div>
+          <p className="text-[12px] font-semibold text-muted mb-1.5">{t.addItems}</p>
+          <ul className="grid grid-cols-2 gap-2">
+            {shop.menu.map((m) => {
+              const q = cart[m.id] || 0;
+              return (
+                <li key={m.id} className={`card p-3 flex flex-col items-center text-center gap-1 ${q ? "ring-2 ring-primary" : ""}`}>
+                  <button onClick={() => (q ? null : bump(m.id, 1))} className="w-full flex flex-col items-center gap-1" aria-label={`${m.name[mlang]}، ${fmtNum(m.price, lang)} ${t.sar}`}>
+                    <span className="grid place-items-center w-20 h-20 rounded-2xl bg-sunk text-5xl" aria-hidden="true">{m.emoji}</span>
+                    <span className="text-[14px] font-bold leading-snug" lang={mlang} dir={dir}>{m.name[mlang]}</span>
+                    {mlang !== "ar" && <span className="text-[11px] text-muted" lang="ar" dir="rtl">{m.name.ar}</span>}
+                    <span className="text-[12px] font-semibold text-primary num">{fmtNum(m.price, lang)} {t.sar}</span>
+                  </button>
+                  <div className="mt-1 flex items-center gap-2" role="group" aria-label={`${t.qty}: ${m.name[lang]}`}>
+                    <button onClick={() => bump(m.id, -1)} disabled={!q} className="w-9 h-9 rounded-full bg-sunk grid place-items-center disabled:opacity-40" aria-label={t.remove}><Icon name="minus" size={16} /></button>
+                    <span className="w-5 text-center font-bold num" aria-live="polite">{fmtNum(q, lang)}</span>
+                    <button onClick={() => bump(m.id, 1)} className="w-9 h-9 rounded-full bg-primary text-onprimary grid place-items-center" aria-label={t.add}><Icon name="plus" size={16} /></button>
+                  </div>
+                  {signMode && (
+                    <button onClick={() => setSignFor(m.id)} aria-pressed={signFor === m.id}
+                      className={`mt-1 h-8 px-2.5 rounded-full text-[11px] font-semibold inline-flex items-center gap-1 ${signFor === m.id ? "bg-accent text-onaccent" : "bg-asoft text-ink"}`}>
+                      <Icon name="hand" size={14} />{t.signItem}
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div className="sticky bottom-0 -mx-4 px-4 pt-2 pb-1 bg-bg">
+          <button disabled={!count} onClick={() => setSent(1000 + Math.floor(Math.random() * 9000))} className="btn btn-primary w-full disabled:opacity-50">
+            <Icon name="send" size={18} />{t.sendOrder}{count ? <span className="ms-1 px-2 py-0.5 rounded-full bg-white/20 text-[13px] num">{fmtNum(total, lang)} {t.sar}</span> : null}
+          </button>
+        </div>
+      </div>
+    </Sheet>
+  );
+}
+
 /* ───────────── Screens ───────────── */
-function HomeScreen({ lang, t, go, signMode, setSignMode }) {
+function HomeScreen({ lang, t, go, signMode, setSignMode, openOrder }) {
   const sorted = useMemo(() => [...SITES].sort((a, b) => distKm(USER_POS, a) - distKm(USER_POS, b)), []);
   const services = [
     { icon: "map", label: t.svcMap, on: () => go("map") },
@@ -815,7 +1100,7 @@ function HomeScreen({ lang, t, go, signMode, setSignMode }) {
     { icon: "hand", label: t.svcSign, on: () => setSignMode(!signMode), pressed: signMode },
   ];
   return (
-    <main className="rise grid gap-6 pt-4">
+    <main className="rise grid grid-cols-1 gap-6 pt-4">
       <div className="gutter">
         <div className="rounded-2xl bg-primary text-onprimary p-4 relative overflow-hidden shadow-md">
           <svg className="absolute -bottom-2 end-0 w-40 h-20 opacity-15" viewBox="0 0 320 160" aria-hidden="true"><path d="M0 160L70 70l40 36l60-70l70 80l40-30l40 74z" fill="currentColor" /></svg>
@@ -853,6 +1138,24 @@ function HomeScreen({ lang, t, go, signMode, setSignMode }) {
         </button>
       </div>
 
+      <section aria-labelledby="pt-h">
+        <SectionTitle><span id="pt-h">{t.partners}</span></SectionTitle>
+        <ul className="scroll-x flex gap-2 gutter snap-x pb-1">
+          {PARTNERS.map((p) => (
+            <li key={p.id} className="snap-start shrink-0 w-[11.5rem]">
+              <div className="card overflow-hidden">
+                <Illustration kind={p.kind} className="w-full h-20" />
+                <div className="p-2.5">
+                  <p className="text-sm font-bold leading-snug">{p.name[lang]}</p>
+                  <p className="text-[12px] text-muted truncate">{p.tag[lang]}</p>
+                  <button onClick={() => openOrder(p.id)} className="btn btn-primary mt-2 w-full h-9 px-2 text-[12px]"><Icon name="bag" size={15} />{t.order}</button>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <section aria-labelledby="lm-h" className="pb-4">
         <SectionTitle><span id="lm-h">{t.landmarks}</span></SectionTitle>
         <ul className="gutter grid gap-2">
@@ -863,10 +1166,10 @@ function HomeScreen({ lang, t, go, signMode, setSignMode }) {
   );
 }
 
-function MapScreen({ lang, t, go, route }) {
+function MapScreen({ lang, t, go, route, openOrder }) {
   const [sel, setSel] = useState(null);
-  const s = sel && SITES.find((x) => x.id === sel);
-  const sorted = useMemo(() => [...SITES].sort((a, b) => distKm(USER_POS, a) - distKm(USER_POS, b)), []);
+  const s = sel && findPlace(sel);
+  const sorted = useMemo(() => [...PLACES].sort((a, b) => distKm(USER_POS, a) - distKm(USER_POS, b)), []);
   return (
     <main className="rise">
       <h1 className="sr-only">{t.mapTitle}</h1>
@@ -879,16 +1182,18 @@ function MapScreen({ lang, t, go, route }) {
                 <Illustration kind={s.kind} className="w-14 h-14 rounded-xl shrink-0" />
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-bold leading-snug">{s.name[lang]}</p>
-                  <p className="text-[12px] text-muted num">{fmtNum(distKm(USER_POS, s), lang)} {t.km} · {fmtDur(s.visit, lang)}</p>
+                  <p className="text-[12px] text-muted num">{s.partner ? `${s.tag[lang]} · ` : ""}{fmtNum(distKm(USER_POS, s), lang)} {t.km}{s.partner ? "" : ` · ${fmtDur(s.visit, lang)}`}</p>
                 </div>
-                <button onClick={() => go("site", s.id)} className="btn btn-primary h-10 px-4 text-[13px]">{t.about}</button>
+                {s.partner
+                  ? <button onClick={() => openOrder(s.id)} className="btn btn-primary h-10 px-3 text-[13px]"><Icon name="bag" size={16} />{t.order}</button>
+                  : <button onClick={() => go("site", s.id)} className="btn btn-primary h-10 px-4 text-[13px]">{t.about}</button>}
               </div>
             </div>
           ) : (
             <ul className="scroll-x flex gap-2 gutter snap-x">
               {sorted.map((x) => (
                 <li key={x.id} className="snap-start shrink-0">
-                  <button onClick={() => setSel(x.id)} className="card h-10 px-3 flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap">
+                  <button onClick={() => setSel(x.id)} className={`card h-10 px-3 flex items-center gap-1.5 text-[13px] font-semibold whitespace-nowrap ${x.partner ? "!bg-asoft" : ""}`}>
                     <Icon name={x.kind} size={16} className="text-primary" />{x.name[lang]}
                   </button>
                 </li>
@@ -979,34 +1284,175 @@ function GuideScreen({ site, lang, t, go, signMode, tour, setTour }) {
   );
 }
 
-function PlannerScreen({ lang, t, go, setTour, setRoutePreview }) {
+/* ───────────── Driver request flow (demo) ─────────────
+   ask → type → waiting (3 s) → accepted. Requests go only to drivers in the chosen vehicle class. */
+function DriverCard({ cls, lang, t, compact }) {
+  const d = DRIVERS[cls];
+  return (
+    <div className="card p-3.5">
+      <div className="flex items-center gap-3">
+        <span className="grid place-items-center w-12 h-12 rounded-full bg-psoft text-primary shrink-0"><Icon name="user" size={24} /></span>
+        <div className="flex-1 min-w-0">
+          <p className="text-[12px] font-semibold text-muted">{t.driver}</p>
+          <p className="text-base font-bold leading-snug">{d.name[lang]}</p>
+          <p className="text-[12px] text-muted num inline-flex items-center gap-1"><Icon name="star" size={12} />{fmtNum(d.rating, lang)}</p>
+        </div>
+        <span className="grid place-items-center w-14 h-14 rounded-2xl bg-asoft text-ink shrink-0" aria-hidden="true"><Icon name="car" size={cls === "family" ? 32 : 24} /></span>
+      </div>
+      {!compact && (
+        <dl className="mt-3 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-xl bg-sunk p-2"><dt className="text-[11px] text-muted">{t.carType}</dt><dd className="text-[12px] font-bold leading-snug">{d.car[lang]}</dd></div>
+          <div className="rounded-xl bg-sunk p-2"><dt className="text-[11px] text-muted">{t.plate}</dt><dd className="text-[14px] font-bold num tracking-wide" dir={lang === "ar" ? "rtl" : "ltr"}>{d.plate[lang]}</dd></div>
+          <div className="rounded-xl bg-sunk p-2"><dt className="text-[11px] text-muted">{t.arrivesIn}</dt><dd className="text-[14px] font-bold num">{fmtNum(d.eta, lang)} {t.min}</dd><dd className="text-[11px] text-muted num">{fmtNum(d.seats, lang)} {t.seats}</dd></div>
+        </dl>
+      )}
+      {compact && <p className="mt-2 text-[12px] text-muted num">{d.car[lang]} · {t.plate} {d.plate[lang]}</p>}
+    </div>
+  );
+}
+
+function SilentChat({ ride, setRide, lang, t, signMode }) {
+  const [clang, setClang] = useState(lang);
+  const endRef = useRef(null);
+  useEffect(() => { endRef.current && endRef.current.scrollIntoView({ block: "nearest" }); }, [ride.msgs.length]);
+  const send = (m) => {
+    setRide((r) => ({ ...r, msgs: [...r.msgs, { id: m.id, from: "me", key: Date.now() }] }));
+    setTimeout(() => setRide((r) => r && ({ ...r, msgs: [...r.msgs, { id: "reply", from: "driver", key: Date.now() }] })), 1500);
+  };
+  const dir = RTL_LANGS.includes(clang) ? "rtl" : "ltr";
+  return (
+    <section className="grid grid-cols-1 gap-2.5" aria-labelledby="chat-h">
+      <div>
+        <h3 id="chat-h" className="text-sm font-bold flex items-center gap-1.5"><Icon name="chat" size={16} />{t.silent}{signMode && <span className="ms-1 inline-flex items-center gap-1 px-2 rounded-full bg-asoft text-[11px]"><Icon name="hand" size={12} />{t.optSign}</span>}</h3>
+        <p className="text-[12px] text-muted">{t.silentSub}</p>
+      </div>
+      <LangChips value={clang} onChange={setClang} label={t.menuLang} />
+      {ride.msgs.length > 0 && (
+        <ol className="grid gap-2 rounded-2xl bg-sunk p-2.5" aria-live="polite">
+          {ride.msgs.map((m) => {
+            const q = m.from === "me" ? QUICK_MSGS.find((x) => x.id === m.id) : DRIVER_REPLY;
+            return (
+              <li key={m.key} className={`max-w-[85%] rounded-2xl px-3 py-2 ${m.from === "me" ? "justify-self-start bg-primary text-onprimary" : "justify-self-end bg-surface"}`}>
+                <p className="text-[14px] font-semibold" lang={clang} dir={dir}>{q.emoji ? `${q.emoji} ` : ""}{q[clang]}</p>
+                {m.from === "me" && clang !== "ar" && <p className="text-[11px] opacity-85" lang="ar" dir="rtl">{t.driverSees} {q.ar}</p>}
+              </li>
+            );
+          })}
+          <li ref={endRef} aria-hidden="true"></li>
+        </ol>
+      )}
+      <ul className="grid gap-1.5">
+        {QUICK_MSGS.map((m) => (
+          <li key={m.id}>
+            <button onClick={() => send(m)} className="card w-full flex items-center gap-3 px-3 py-2.5 text-start">
+              <span className="text-2xl" aria-hidden="true">{m.emoji}</span>
+              <span className="flex-1 min-w-0"><span className="block text-[14px] font-semibold" lang={clang} dir={dir}>{m[clang]}</span>
+                {clang !== "ar" && <span className="block text-[11px] text-muted" lang="ar" dir="rtl">{m.ar}</span>}</span>
+              <Icon name="send" size={18} className="text-primary shrink-0" />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function DriverSheet({ start, lang, t, signMode, ride, setRide, onSelf, onClose }) {
+  const [step, setStep] = useState(start);
+  const [cls, setCls] = useState(null);
+  useEffect(() => {
+    if (step !== "waiting") return;
+    const id = setTimeout(() => { setRide({ cls, msgs: [] }); setStep("accepted"); }, 3000);
+    return () => clearTimeout(id);
+  }, [step]);
+  const head = (icon, title) => (
+    <div className="flex items-start gap-3">
+      <span className="grid place-items-center w-11 h-11 rounded-xl bg-psoft text-primary shrink-0"><Icon name={icon} size={22} /></span>
+      <h2 className="flex-1 font-display text-lg leading-snug pt-1.5">{title}</h2>
+      {step !== "waiting" && <button onClick={onClose} className="w-10 h-10 rounded-full bg-sunk grid place-items-center shrink-0" aria-label={t.close}><Icon name="x" size={18} /></button>}
+    </div>
+  );
+  return (
+    <Sheet label={t.driverQ} onClose={onClose} dismissable={step !== "waiting"}>
+      <div className="gutter grid grid-cols-1 gap-4 pb-2">
+        {step === "ask" && (<>
+          {head("car", t.driverQ)}
+          <div className="grid grid-cols-2 gap-2">
+            <button onClick={() => setStep("type")} className="btn btn-primary h-14"><Icon name="check" size={20} />{t.yes}</button>
+            <button onClick={onSelf} className="btn btn-ghost h-14 text-[14px]"><Icon name="walk" size={20} />{t.noSelf}</button>
+          </div>
+        </>)}
+        {step === "type" && (<>
+          {head("users", t.visitType)}
+          <div className="grid gap-2" role="radiogroup" aria-label={t.visitType}>
+            {[["sedan", "user", t.solo, t.soloCar], ["family", "users", t.group, t.groupCar]].map(([id, ic, l, car]) => (
+              <button key={id} role="radio" aria-checked={cls === id} onClick={() => setCls(id)}
+                className={`rounded-2xl p-3.5 flex items-center gap-3 text-start ${cls === id ? "bg-psoft ring-2 ring-primary" : "card"}`}>
+                <span className={`grid place-items-center w-12 h-12 rounded-xl shrink-0 ${cls === id ? "bg-primary text-onprimary" : "bg-sunk text-primary"}`}><Icon name={ic} size={24} /></span>
+                <span className="flex-1 min-w-0"><span className="block text-[15px] font-bold">{l}</span>
+                  <span className="mt-0.5 flex items-center gap-1 text-[12px] text-muted"><Icon name="car" size={14} />{car}</span></span>
+              </button>
+            ))}
+          </div>
+          <button disabled={!cls} onClick={() => setStep("waiting")} className="btn btn-primary disabled:opacity-50"><Icon name="send" size={18} />{t.sendDrivers}</button>
+        </>)}
+        {step === "waiting" && (
+          <div className="py-6 grid gap-4 text-center" role="status" aria-live="polite">
+            <div className="relative h-20 overflow-hidden rounded-2xl bg-asoft" aria-hidden="true">
+              <div className="absolute inset-x-0 bottom-5 h-0.5 bg-line"></div>
+              <div className="absolute inset-0 grid place-items-center text-primary" style={{ animation: prefersReduced() ? "none" : "drive 1.4s ease-in-out infinite alternate" }}><Icon name="car" size={cls === "family" ? 46 : 38} /></div>
+            </div>
+            <span className="mx-auto w-9 h-9 rounded-full border-[3px] border-primary border-t-transparent animate-spin" aria-hidden="true"></span>
+            <p className="text-[15px] font-bold leading-relaxed">{t.sending}</p>
+            <p className="text-[12px] text-muted inline-flex items-center justify-center gap-1"><Icon name="car" size={14} />{cls === "family" ? t.groupCar : t.soloCar}</p>
+          </div>
+        )}
+        {step === "accepted" && ride && (<>
+          <div className="text-center">
+            <span className="mx-auto grid place-items-center w-14 h-14 rounded-full bg-primary text-onprimary"><Icon name="check" size={28} /></span>
+            <h2 className="mt-2 font-display text-xl">{t.accepted}</h2>
+          </div>
+          <DriverCard cls={ride.cls} lang={lang} t={t} />
+          <SilentChat ride={ride} setRide={setRide} lang={lang} t={t} signMode={signMode} />
+          <button onClick={onClose} className="btn btn-ghost">{t.close}</button>
+        </>)}
+      </div>
+    </Sheet>
+  );
+}
+
+function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signMode, planner, setPlanner }) {
   const [hours, setHours] = useState(4);
   const [interests, setInterests] = useState(["faith", "history"]);
   const [startWhen, setStartWhen] = useState("now");
-  const [phase, setPhase] = useState("form");
+  const [thinking, setThinking] = useState(false);
   const [step, setStep] = useState(0);
-  const [plan, setPlan] = useState(null);
+  const [sheet, setSheet] = useState(null); // null | "ask" | "accepted"
+  const { plan, approved, ride } = planner;
+  const setRide = (fn) => setPlanner((p) => ({ ...p, ride: typeof fn === "function" ? fn(p.ride) : fn }));
   const resultRef = useRef(null);
 
   const nowMin = () => { const d = new Date(); return Math.ceil((d.getHours() * 60 + d.getMinutes()) / 15) * 15; };
   const generate = (e) => {
     e && e.preventDefault();
-    setPhase("thinking"); setStep(0);
+    setThinking(true); setStep(0);
     const p = planRoute({ hours, interests, startMin: startWhen === "now" ? nowMin() : 480 });
     const fast = prefersReduced();
     [0, 1, 2].forEach((i) => setTimeout(() => setStep(i), fast ? 0 : i * 600));
-    setTimeout(() => { setPlan(p); setPhase("result"); setRoutePreview(p.stops.map((s) => s.site)); setTimeout(() => resultRef.current && resultRef.current.focus(), 50); }, fast ? 50 : 1900);
+    setTimeout(() => { setThinking(false); setPlanner({ plan: p, approved: false, ride: null }); setRoutePreview(p.stops.map((s) => s.site)); setTimeout(() => resultRef.current && resultRef.current.focus(), 50); }, fast ? 50 : 1900);
   };
   const toggleI = (id) => setInterests((a) => (a.includes(id) ? a.filter((x) => x !== id) : [...a, id]));
   const Chip = ({ on, onClick, children, role = "radio" }) => (
     <button type="button" role={role} aria-checked={on} onClick={onClick}
       className={`h-11 px-3 rounded-xl text-[13px] font-semibold transition-colors ${on ? "bg-psoft text-primary ring-2 ring-primary" : "card text-ink"}`}>{children}</button>
   );
+  const landmarks = plan ? plan.stops.filter((s) => !s.rest).map((s) => s.site) : [];
+  const startTour = () => { setTour(landmarks); go("site", landmarks[0].id); };
 
   return (
     <main className="rise pb-4">
       <PageHead t={t} title={t.plannerTitle} sub={t.plannerSub} eyebrow={<span className="inline-flex items-center gap-1"><Icon name="sparkle" size={14} />AI</span>} />
-      {phase !== "result" && (
+      {!plan && (
         <form onSubmit={generate} className="gutter grid gap-5">
           <fieldset>
             <legend className="text-sm font-bold mb-2">{t.timeQ}</legend>
@@ -1027,12 +1473,12 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview }) {
               <Chip on={startWhen === "tom"} onClick={() => setStartWhen("tom")}>{t.tomorrow}</Chip>
             </div>
           </fieldset>
-          <button type="submit" disabled={phase === "thinking"} className="btn btn-accent disabled:opacity-80"><Icon name="sparkle" size={18} />{t.generate}</button>
-          {phase === "thinking" && (
+          <button type="submit" disabled={thinking} className="btn btn-accent disabled:opacity-80"><Icon name="sparkle" size={18} />{t.generate}</button>
+          {thinking && (
             <ol className="card p-4 grid gap-2.5" aria-live="polite">
               {t.thinking.map((s, i) => (
                 <li key={i} className={`flex items-center gap-2 text-sm ${i <= step ? "text-ink" : "text-muted/60"}`}>
-                  <span className={`w-5 h-5 rounded-full grid place-items-center ${i < step ? "bg-primary text-onprimary" : i === step ? "border-2 border-accent border-t-transparent animate-spin" : "border border-line"}`}>{i < step && <Icon name="check" size={12} />}</span>{s}
+                  <span className={`w-5 h-5 rounded-full grid place-items-center ${i < step ? "bg-primary text-onprimary" : i === step ? "border-2 border-primary border-t-transparent animate-spin" : "border border-line"}`}>{i < step && <Icon name="check" size={12} />}</span>{s}
                 </li>
               ))}
             </ol>
@@ -1040,11 +1486,11 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview }) {
         </form>
       )}
 
-      {phase === "result" && plan && (
+      {plan && (
         <section className="gutter grid gap-4" aria-labelledby="route-h">
           <div className="flex items-center justify-between">
             <h2 id="route-h" ref={resultRef} tabIndex={-1} className="text-base font-bold outline-none">{t.yourRoute}</h2>
-            <button onClick={() => { setPhase("form"); setRoutePreview(null); }} className="h-9 px-3 rounded-lg bg-sunk text-[13px] font-semibold">{t.edit}</button>
+            <button onClick={() => { setPlanner({ plan: null, approved: false, ride: null }); setRoutePreview(null); }} className="h-9 px-3 rounded-lg bg-sunk text-[13px] font-semibold">{t.edit}</button>
           </div>
           {plan.stops.length === 0 ? (
             <p className="card p-4 text-sm">{t.none}</p>
@@ -1062,23 +1508,40 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview }) {
                   <span className="text-sm font-semibold">{t.you}</span>
                 </li>
                 {plan.stops.map((s, i) => {
-                  const match = INTERESTS.find((x) => s.site.interests.includes(x.id));
-                  const why = i === 0 ? t.whyNear : `${t.whyInterest} ${match[lang]}`;
+                  const match = !s.rest && INTERESTS.find((x) => s.site.interests.includes(x.id));
+                  const why = s.rest ? t.whyRest : i === 0 ? t.whyNear : `${t.whyInterest} ${match[lang]}`;
+                  const byCar = s.leg.mode === "car";
                   return (
                     <li key={s.site.id}>
                       <div className="flex items-center gap-3">
                         <span className="w-14 shrink-0"></span>
                         <span className="w-6 self-stretch flex justify-center"><span className="w-0.5 bg-line min-h-[2.25rem]"></span></span>
-                        <span className="py-2 text-[12px] text-muted num inline-flex items-center gap-1"><Icon name={s.leg.mode === "walk" ? "walk" : "car"} size={14} />{fmtDur(s.leg.mins, lang)} {s.leg.mode === "walk" ? t.walk : t.car} · {fmtNum(s.leg.km, lang)} {t.km}</span>
+                        <span className="py-2 text-[12px] text-muted num inline-flex items-center gap-1"><Icon name={byCar ? "car" : "walk"} size={14} />{fmtDur(s.leg.mins, lang)} {byCar ? (ride ? t.withDriver : t.car) : t.walk} · {fmtNum(s.leg.km, lang)} {t.km}</span>
                       </div>
                       <div className="flex items-start gap-3">
                         <span className="w-14 shrink-0 text-[12px] font-bold num text-end pt-3.5">{fmtTime(s.arrive, lang)}</span>
-                        <span className="w-6 grid place-items-center pt-3"><span className="w-6 h-6 rounded-full bg-accent text-onaccent text-[12px] font-bold grid place-items-center num">{fmtNum(i + 1, lang)}</span></span>
-                        <button onClick={() => go("site", s.site.id)} className="card flex-1 min-w-0 text-start px-3 py-2.5">
-                          <span className="block text-sm font-bold">{s.site.name[lang]}</span>
-                          <span className="block text-[12px] text-muted num">{fmtDur(s.site.visit, lang)} · {fmtTime(s.arrive, lang)} – {fmtTime(s.leave, lang)}</span>
-                          <span className="mt-0.5 block text-[12px] text-leaf font-semibold">{why}</span>
-                        </button>
+                        <span className="w-6 grid place-items-center pt-3">
+                          {s.rest
+                            ? <span className="w-6 h-6 rounded-lg bg-asoft text-primary ring-1 ring-accent text-[12px] font-bold grid place-items-center num">{fmtNum(i + 1, lang)}</span>
+                            : <span className="w-6 h-6 rounded-full bg-primary text-onprimary text-[12px] font-bold grid place-items-center num">{fmtNum(i + 1, lang)}</span>}
+                        </span>
+                        {s.rest ? (
+                          <div className="card !bg-asoft flex-1 min-w-0 px-3 py-2.5">
+                            <span className="flex items-center gap-2">
+                              <Icon name={s.site.kind} size={18} className="text-primary shrink-0" />
+                              <span className="flex-1 min-w-0"><span className="block text-sm font-bold">{s.site.name[lang]}</span>
+                                <span className="block text-[12px] text-muted num">{t.restStop} · {fmtDur(s.site.visit, lang)} · {fmtTime(s.arrive, lang)} – {fmtTime(s.leave, lang)}</span></span>
+                            </span>
+                            <span className="mt-0.5 block text-[12px] text-leaf font-semibold">{why}</span>
+                            <button onClick={() => openOrder(s.site.id, s.arrive)} className="btn btn-primary mt-2 h-9 w-full text-[13px]"><Icon name="bag" size={15} />{t.order}</button>
+                          </div>
+                        ) : (
+                          <button onClick={() => go("site", s.site.id)} className="card flex-1 min-w-0 text-start px-3 py-2.5">
+                            <span className="block text-sm font-bold">{s.site.name[lang]}</span>
+                            <span className="block text-[12px] text-muted num">{fmtDur(s.site.visit, lang)} · {fmtTime(s.arrive, lang)} – {fmtTime(s.leave, lang)}</span>
+                            <span className="mt-0.5 block text-[12px] text-leaf font-semibold">{why}</span>
+                          </button>
+                        )}
                       </div>
                     </li>
                   );
@@ -1089,10 +1552,29 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview }) {
                   {plan.skipped.map((k) => <li key={k.s.id}>{k.s.name[lang]}: {k.why === "closed" ? t.closedSkip : t.tooFar}</li>)}
                 </ul>
               )}
-              <button onClick={() => { const stops = plan.stops.map((s) => s.site); setTour(stops); go("site", stops[0].id); }} className="btn btn-primary"><Icon name="route" size={18} />{t.startTour}</button>
+              {!approved ? (
+                <button onClick={() => { setPlanner((p) => ({ ...p, approved: true })); setSheet("ask"); }} className="btn btn-primary h-14 text-[16px]"><Icon name="calendar" size={20} />{t.approve}</button>
+              ) : (
+                <div className="grid gap-2.5">
+                  <p className="rounded-xl bg-psoft text-primary px-3 py-2 text-[13px] font-bold flex items-center gap-1.5" role="status"><Icon name="check" size={16} />{t.approved}</p>
+                  {ride ? (<>
+                    <DriverCard cls={ride.cls} lang={lang} t={t} compact />
+                    <button onClick={() => setSheet("accepted")} className="btn btn-ghost"><Icon name="chat" size={18} />{t.silent}</button>
+                  </>) : planner.self ? (
+                    <p className="text-[13px] text-muted flex items-center gap-1.5"><Icon name="walk" size={16} />{t.selfNote}</p>
+                  ) : (
+                    <button onClick={() => setSheet("ask")} className="btn btn-ghost"><Icon name="car" size={18} />{t.driverQ}</button>
+                  )}
+                  <button onClick={startTour} disabled={!landmarks.length} className="btn btn-primary"><Icon name="route" size={18} />{t.startTour}</button>
+                </div>
+              )}
             </>
           )}
         </section>
+      )}
+      {sheet && (
+        <DriverSheet start={sheet} lang={lang} t={t} signMode={signMode} ride={ride} setRide={setRide}
+          onSelf={() => { setPlanner((p) => ({ ...p, self: true })); setSheet(null); }} onClose={() => setSheet(null)} />
       )}
     </main>
   );
@@ -1106,6 +1588,9 @@ function App() {
   const [screen, setScreen] = useState({ name: "home", id: null });
   const [tour, setTour] = useState(null);
   const [routePreview, setRoutePreview] = useState(null);
+  const [planner, setPlanner] = useState({ plan: null, approved: false, ride: null });
+  const [order, setOrder] = useState(null); // { id, arriveMin }
+  const openOrder = useCallback((id, arriveMin = null) => setOrder({ id, arriveMin }), []);
   const [announce, setAnnounce] = useState("");
   const t = T[lang];
 
@@ -1128,13 +1613,14 @@ function App() {
       <TopBar lang={lang} setLang={setLang} signMode={signMode} setSignMode={setSignMode} t={t} onHome={() => go("home")} />
       {signMode && <div className="gutter py-2 bg-psoft text-primary text-[12px] font-semibold flex items-center gap-1.5" role="status"><Icon name="hand" size={14} />{t.signOn}</div>}
       <div id="main">
-        {screen.name === "home" && <HomeScreen lang={lang} t={t} go={go} signMode={signMode} setSignMode={setSignMode} />}
-        {screen.name === "map" && <MapScreen lang={lang} t={t} go={go} route={tour || routePreview} />}
+        {screen.name === "home" && <HomeScreen lang={lang} t={t} go={go} signMode={signMode} setSignMode={setSignMode} openOrder={openOrder} />}
+        {screen.name === "map" && <MapScreen lang={lang} t={t} go={go} route={tour || routePreview} openOrder={openOrder} />}
         {screen.name === "site" && site && <SiteScreen key={site.id} site={site} lang={lang} t={t} go={go} tour={tour} />}
         {screen.name === "guide" && site && <GuideScreen key={site.id} site={site} lang={lang} t={t} go={go} signMode={signMode} tour={tour} setTour={setTour} />}
-        {screen.name === "planner" && <PlannerScreen lang={lang} t={t} go={go} setTour={setTour} setRoutePreview={setRoutePreview} />}
+        {screen.name === "planner" && <PlannerScreen lang={lang} t={t} go={go} setTour={setTour} setRoutePreview={setRoutePreview} openOrder={openOrder} signMode={signMode} planner={planner} setPlanner={setPlanner} />}
       </div>
       <BottomNav screen={screen.name} go={go} t={t} />
+      {order && findPlace(order.id) && <OrderSheet key={order.id} shop={findPlace(order.id)} lang={lang} t={t} signMode={signMode} arriveMin={order.arriveMin} onClose={() => setOrder(null)} />}
       <div className="sr-only" aria-live="polite">{announce}</div>
     </div>
   );
