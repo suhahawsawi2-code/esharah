@@ -419,13 +419,15 @@ function planRoute({ hours, interests, startMin }) {
   const rests = [];
   const heat = new Set(), heldForHeat = new Set(), meals = new Set();
   while (pool.length) {
-    const meal = mealAt(t);
-    if (meal && !meals.has(meal)) {
-      meals.add(meal);
+    const due = mealAt(t);
+    // A partner restaurant joins every plan: at lunch or dinner time, or else after the first landmark.
+    const meal = due && !meals.has(due) ? due : !meals.size && stops.some((x) => !x.rest && !x.meal) ? "meal" : null;
+    if (meal) {
       const r = RESTAURANTS.map((p) => ({ s: p, tr: travel(pos, p) }))
         .filter((c) => isOpen(c.s, t + c.tr.mins) && used + c.tr.mins + c.s.visit <= budget)
         .sort((a, b) => a.tr.mins - b.tr.mins)[0];
       if (r) {
+        meals.add(meal);
         const a3 = t + r.tr.mins;
         stops.push({ site: r.s, leg: r.tr, arrive: a3, leave: a3 + r.s.visit, meal });
         used += r.tr.mins + r.s.visit; t = a3 + r.s.visit; pos = r.s; sinceRest = 0;
@@ -453,7 +455,7 @@ function planRoute({ hours, interests, startMin }) {
     pool = pool.filter((x) => x !== picked.s);
     sinceRest++;
     // Rest/shopping stop: after the first landmark, then after every two more, pick the nearest open partner shop.
-    const mealDue = mealAt(t) && !meals.has(mealAt(t)); // a meal stop comes next, so skip the snack stop
+    const mealDue = (mealAt(t) && !meals.has(mealAt(t))) || !meals.size; // a meal stop comes next, so skip the snack stop
     if (!mealDue && (sinceRest >= 2 || (rests.length === 0 && sinceRest >= 1))) {
       const shop = PARTNERS.filter((p) => !rests.includes(p))
         .map((p) => ({ s: p, tr: travel(pos, p) }))
@@ -1189,7 +1191,7 @@ function BookSheet({ place, lang, t, arriveMin, onClose }) {
         </fieldset>
 
         <div className="sticky bottom-0 -mx-4 px-4 pt-2 pb-1 bg-bg">
-          <button onClick={() => setSent(1000 + Math.floor(Math.random() * 9000))} className="btn btn-primary w-full"><Icon name="send" size={18} />{t.sendBook}</button>
+          <button onClick={() => setSent(1000 + Math.floor(Math.random() * 9000))} className="btn btn-primary w-full"><Icon name="send" size={18} />{t.sendBook}<span className="ms-1 px-2 py-0.5 rounded-full bg-white/20 text-[13px] num">{fmtNum(PRICE.table, lang)} {t.sar}</span></button>
         </div>
       </div>
     </Sheet>
@@ -1857,7 +1859,7 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
                   const legTxt = `${fmtDur(s.leg.mins, lang)} ${byCar ? t.car : t.walk}`;
                   const prev = i > 0 ? plan.stops[i - 1].site.name[lang] : null;
                   const why = s.meal
-                    ? [fillText(s.meal === "lunch" ? t.whyLunch : t.whyDinner, { p: prev || t.you, m: legTxt })]
+                    ? [s.meal === "meal" ? fillText(t.whyRest2, { p: prev || t.you, m: legTxt }) : fillText(s.meal === "lunch" ? t.whyLunch : t.whyDinner, { p: prev || t.you, m: legTxt })]
                     : s.rest
                     ? [prev ? fillText(t.whyRest2, { p: prev, m: legTxt }) : t.whyRest]
                     : [
@@ -1885,7 +1887,7 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
                             <span className="flex items-center gap-2">
                               <Icon name={s.site.kind} size={18} className="text-primary shrink-0" />
                               <span className="flex-1 min-w-0"><span className="block text-sm font-bold">{s.site.name[lang]}</span>
-                                <span className="block text-[12px] text-muted num">{s.meal ? (s.meal === "lunch" ? t.lunch : t.dinner) : t.restStop} · {fmtDur(s.site.visit, lang)} · {fmtTime(s.arrive, lang)} – {fmtTime(s.leave, lang)}</span></span>
+                                <span className="block text-[12px] text-muted num">{s.meal ? (s.meal === "lunch" ? t.lunch : s.meal === "dinner" ? t.dinner : t.lnTable) : t.restStop} · {fmtDur(s.site.visit, lang)} · {fmtTime(s.arrive, lang)} – {fmtTime(s.leave, lang)}</span></span>
                             </span>
                             <WhyList lines={why} />
                             <button onClick={() => openOrder(s.site.id, s.arrive)} className="btn btn-primary mt-2 h-9 w-full text-[13px]"><Icon name={s.meal ? "calendar" : "bag"} size={15} />{s.meal ? t.book : t.order}</button>
