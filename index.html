@@ -1579,17 +1579,17 @@ function SilentChat({ ride, setRide, lang, t }) {
   );
 }
 
-const PRICE = { driver: 250, family: 50, guide: 300, perHour: 5, table: 10, museum: 25 };
-// Driver/guide: base price covers 2 hours, then +5 SAR for each extra hour; a family car adds 50.
+const PRICE = { driver: 250, driverHour: 25, family: 50, guide: 300, guideHour: 5, table: 10, museum: 25 };
+// Driver/guide: base price covers 2 hours, then a fixed amount for each extra hour (driver 25, guide 5); a family car adds 50.
 function planCost(plan, trip, lang, t) {
   const hrs = Math.max(1, Math.ceil(plan.used / 60));
-  const extra = Math.max(0, hrs - 2) * PRICE.perHour;
+  const over = Math.max(0, hrs - 2);
   const cls = trip.adults + trip.kids > 2 ? "family" : "sedan";
   const dur = fmtDur(plan.used, lang);
   const lines = [];
   if (trip.mode === "driver" || trip.mode === "both")
-    lines.push({ label: t.lnDriver, sub: `${cls === "family" ? t.groupCar : t.soloCar} · ${dur}`, amt: PRICE.driver + extra + (cls === "family" ? PRICE.family : 0) });
-  if (trip.mode === "guide" || trip.mode === "both") lines.push({ label: t.lnGuide, sub: dur, amt: PRICE.guide + extra });
+    lines.push({ label: t.lnDriver, sub: `${cls === "family" ? t.groupCar : t.soloCar} · ${dur}`, amt: PRICE.driver + over * PRICE.driverHour + (cls === "family" ? PRICE.family : 0) });
+  if (trip.mode === "guide" || trip.mode === "both") lines.push({ label: t.lnGuide, sub: dur, amt: PRICE.guide + over * PRICE.guideHour });
   plan.stops.filter((s) => s.meal).forEach((s) => lines.push({ label: t.lnTable, sub: s.site.name[lang], amt: PRICE.table }));
   const mus = plan.stops.find((s) => s.site.id === "museum");
   if (mus) {
