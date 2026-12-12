@@ -377,6 +377,10 @@ Object.entries(I18N).forEach(([lang, { T: tt, D }]) => {
   fill([SITES, PARTNERS, RESTAURANTS, INTERESTS, DRIVERS]);
 });
 
+// Cost summary strings, merged into every interface language.
+const COST_T = {"ar": {"nextBtn": "التالي", "howQ": "طريقة التنقل", "optDriver": "سائق فقط", "optDriverGuide": "سائق مع مرشد", "optGuide": "مرشد فقط", "optSelf": "بمفردي", "partyQ": "عدد الزوار", "adults": "البالغون", "kids": "الأطفال", "free": "مجانًا", "costTitle": "ملخص التكلفة", "lnDriver": "السائق", "lnGuide": "المرشد", "lnTable": "حجز طاولة", "lnTicket": "تذكرة", "costTotal": "الإجمالي", "confirm": "تأكيد"}, "en": {"nextBtn": "Next", "howQ": "How will you get around?", "optDriver": "Driver only", "optDriverGuide": "Driver with guide", "optGuide": "Guide only", "optSelf": "On my own", "partyQ": "Number of visitors", "adults": "Adults", "kids": "Children", "free": "Free", "costTitle": "Cost summary", "lnDriver": "Driver", "lnGuide": "Guide", "lnTable": "Table booking", "lnTicket": "Ticket", "costTotal": "Total", "confirm": "Confirm"}, "ur": {"nextBtn": "اگلا", "howQ": "آپ کیسے سفر کریں گے؟", "optDriver": "صرف ڈرائیور", "optDriverGuide": "ڈرائیور اور گائیڈ", "optGuide": "صرف گائیڈ", "optSelf": "خود اکیلے", "partyQ": "زائرین کی تعداد", "adults": "بالغ", "kids": "بچے", "free": "مفت", "costTitle": "اخراجات کا خلاصہ", "lnDriver": "ڈرائیور", "lnGuide": "گائیڈ", "lnTable": "میز کی بکنگ", "lnTicket": "ٹکٹ", "costTotal": "کل رقم", "confirm": "تصدیق کریں"}, "id": {"nextBtn": "Lanjut", "howQ": "Bagaimana Anda bepergian?", "optDriver": "Sopir saja", "optDriverGuide": "Sopir dengan pemandu", "optGuide": "Pemandu saja", "optSelf": "Sendiri", "partyQ": "Jumlah pengunjung", "adults": "Dewasa", "kids": "Anak-anak", "free": "Gratis", "costTitle": "Ringkasan biaya", "lnDriver": "Sopir", "lnGuide": "Pemandu", "lnTable": "Pesan meja", "lnTicket": "Tiket", "costTotal": "Total", "confirm": "Konfirmasi"}, "tr": {"nextBtn": "İleri", "howQ": "Nasıl ulaşım sağlayacaksınız?", "optDriver": "Sadece şoför", "optDriverGuide": "Şoför ve rehber", "optGuide": "Sadece rehber", "optSelf": "Kendim", "partyQ": "Ziyaretçi sayısı", "adults": "Yetişkin", "kids": "Çocuk", "free": "Ücretsiz", "costTitle": "Maliyet özeti", "lnDriver": "Şoför", "lnGuide": "Rehber", "lnTable": "Masa rezervasyonu", "lnTicket": "Bilet", "costTotal": "Toplam", "confirm": "Onayla"}, "fr": {"nextBtn": "Suivant", "howQ": "Comment allez-vous vous déplacer ?", "optDriver": "Chauffeur seul", "optDriverGuide": "Chauffeur et guide", "optGuide": "Guide seul", "optSelf": "Par moi-même", "partyQ": "Nombre de visiteurs", "adults": "Adultes", "kids": "Enfants", "free": "Gratuit", "costTitle": "Résumé des coûts", "lnDriver": "Chauffeur", "lnGuide": "Guide", "lnTable": "Réservation de table", "lnTicket": "Billet", "costTotal": "Total", "confirm": "Confirmer"}};
+Object.entries(COST_T).forEach(([l, tt]) => Object.assign(T[l], tt));
+
 /* ───────────── Helpers ───────────── */
 const fmtNum = (n, lang) => new Intl.NumberFormat(locOf(lang), { maximumFractionDigits: 1 }).format(n);
 const fmtTime = (mins, lang) => {
@@ -1575,9 +1579,68 @@ function SilentChat({ ride, setRide, lang, t }) {
   );
 }
 
-function DriverSheet({ start, lang, t, signMode, ride, setRide, onSelf, onClose }) {
+const PRICE = { driver: 250, family: 50, guide: 300, perHour: 5, table: 10, museum: 25 };
+// Driver/guide: base price covers 2 hours, then +5 SAR for each extra hour; a family car adds 50.
+function planCost(plan, trip, lang, t) {
+  const hrs = Math.max(1, Math.ceil(plan.used / 60));
+  const extra = Math.max(0, hrs - 2) * PRICE.perHour;
+  const cls = trip.adults + trip.kids > 2 ? "family" : "sedan";
+  const dur = fmtDur(plan.used, lang);
+  const lines = [];
+  if (trip.mode === "driver" || trip.mode === "both")
+    lines.push({ label: t.lnDriver, sub: `${cls === "family" ? t.groupCar : t.soloCar} · ${dur}`, amt: PRICE.driver + extra + (cls === "family" ? PRICE.family : 0) });
+  if (trip.mode === "guide" || trip.mode === "both") lines.push({ label: t.lnGuide, sub: dur, amt: PRICE.guide + extra });
+  plan.stops.filter((s) => s.meal).forEach((s) => lines.push({ label: t.lnTable, sub: s.site.name[lang], amt: PRICE.table }));
+  const mus = plan.stops.find((s) => s.site.id === "museum");
+  if (mus) {
+    lines.push({ label: `${t.lnTicket} · ${mus.site.name[lang]}`, sub: `${t.adults}: ${fmtNum(trip.adults, lang)} × ${fmtNum(PRICE.museum, lang)}`, amt: PRICE.museum * trip.adults });
+    if (trip.kids) lines.push({ label: `${t.lnTicket} · ${t.kids}`, sub: fmtNum(trip.kids, lang), amt: 0 });
+  }
+  return { cls, lines, total: lines.reduce((a, l) => a + l.amt, 0) };
+}
+
+function CostCard({ cost, lang, t, bare }) {
+  if (!cost.lines.length) return null;
+  return (
+    <section className="card p-3.5" aria-labelledby="cost-h">
+      <h3 id="cost-h" className={`text-sm font-bold flex items-center gap-1.5 ${bare ? "sr-only" : ""}`}><Icon name="doc" size={16} className="text-primary" />{t.costTitle}</h3>
+      <ul className={`${bare ? "" : "mt-2 "}grid gap-2`}>
+        {cost.lines.map((l, i) => (
+          <li key={i} className="flex items-start justify-between gap-3 text-[13px]">
+            <span className="min-w-0"><span className="block font-semibold">{l.label}</span>{l.sub && <span className="block text-[12px] text-muted num">{l.sub}</span>}</span>
+            <span className="font-bold num shrink-0">{l.amt ? `${fmtNum(l.amt, lang)} ${t.sar}` : t.free}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2.5 pt-2.5 border-t border-line flex items-center justify-between font-bold">
+        <span>{t.costTotal}</span><span className="num text-primary text-lg">{fmtNum(cost.total, lang)} {t.sar}</span>
+      </p>
+    </section>
+  );
+}
+
+function Counter({ label, sub, value, set, min, lang }) {
+  return (
+    <div className="card p-3 flex items-center justify-between gap-3">
+      <span className="min-w-0"><span className="block text-sm font-bold">{label}</span>{sub && <span className="block text-[12px] text-muted">{sub}</span>}</span>
+      <div className="flex items-center gap-2" role="group" aria-label={label}>
+        <button onClick={() => set(Math.max(min, value - 1))} disabled={value <= min} className="w-9 h-9 rounded-full bg-sunk grid place-items-center disabled:opacity-40" aria-label={`${label} −`}><Icon name="minus" size={16} /></button>
+        <span className="w-6 text-center font-bold num" aria-live="polite">{fmtNum(value, lang)}</span>
+        <button onClick={() => set(Math.min(12, value + 1))} className="w-9 h-9 rounded-full bg-primary text-onprimary grid place-items-center" aria-label={`${label} +`}><Icon name="plus" size={16} /></button>
+      </div>
+    </div>
+  );
+}
+
+function DriverSheet({ start, plan, lang, t, ride, setRide, onDone, onClose }) {
   const [step, setStep] = useState(start);
-  const [cls, setCls] = useState(null);
+  const [mode, setMode] = useState(null);
+  const [adults, setAdults] = useState(1);
+  const [kids, setKids] = useState(0);
+  const trip = { mode, adults, kids };
+  const cost = mode ? planCost(plan, trip, lang, t) : null;
+  const cls = cost ? cost.cls : "sedan";
+  const withDriver = mode === "driver" || mode === "both";
   useEffect(() => {
     if (step !== "waiting") return;
     const id = setTimeout(() => { setRide({ cls, msgs: [] }); setStep("accepted"); }, 3000);
@@ -1590,29 +1653,38 @@ function DriverSheet({ start, lang, t, signMode, ride, setRide, onSelf, onClose 
       {step !== "waiting" && <button onClick={onClose} className="w-10 h-10 rounded-full bg-sunk grid place-items-center shrink-0" aria-label={t.close}><Icon name="x" size={18} /></button>}
     </div>
   );
+  const MODES = [["driver", "car", t.optDriver], ["both", "users", t.optDriverGuide], ["guide", "user", t.optGuide], ["self", "walk", t.optSelf]];
   return (
-    <Sheet label={t.driverQ} onClose={onClose} dismissable={step !== "waiting"}>
+    <Sheet label={t.howQ} onClose={onClose} dismissable={step !== "waiting"}>
       <div className="gutter grid grid-cols-1 gap-4 pb-2">
         {step === "ask" && (<>
-          {head("car", t.driverQ)}
-          <div className="grid grid-cols-2 gap-2">
-            <button onClick={() => setStep("type")} className="btn btn-primary h-14"><Icon name="check" size={20} />{t.yes}</button>
-            <button onClick={onSelf} className="btn btn-ghost h-14 text-[14px]"><Icon name="walk" size={20} />{t.noSelf}</button>
-          </div>
-        </>)}
-        {step === "type" && (<>
-          {head("users", t.visitType)}
-          <div className="grid gap-2" role="radiogroup" aria-label={t.visitType}>
-            {[["sedan", "user", t.solo, t.soloCar], ["family", "users", t.group, t.groupCar]].map(([id, ic, l, car]) => (
-              <button key={id} role="radio" aria-checked={cls === id} onClick={() => setCls(id)}
-                className={`rounded-2xl p-3.5 flex items-center gap-3 text-start ${cls === id ? "bg-psoft ring-2 ring-primary" : "card"}`}>
-                <span className={`grid place-items-center w-12 h-12 rounded-xl shrink-0 ${cls === id ? "bg-primary text-onprimary" : "bg-sunk text-primary"}`}><Icon name={ic} size={24} /></span>
-                <span className="flex-1 min-w-0"><span className="block text-[15px] font-bold">{l}</span>
-                  <span className="mt-0.5 flex items-center gap-1 text-[12px] text-muted"><Icon name="car" size={14} />{car}</span></span>
+          {head("route", t.howQ)}
+          <div className="grid grid-cols-2 gap-2" role="radiogroup" aria-label={t.howQ}>
+            {MODES.map(([id, ic, l]) => (
+              <button key={id} role="radio" aria-checked={mode === id} onClick={() => setMode(id)}
+                className={`rounded-2xl p-3 min-h-[5.5rem] flex flex-col items-center justify-center gap-1.5 text-center ${mode === id ? "bg-psoft text-primary ring-2 ring-primary" : "card text-ink"}`}>
+                <Icon name={ic} size={26} /><span className="text-[14px] font-bold leading-snug">{l}</span>
               </button>
             ))}
           </div>
-          <button disabled={!cls} onClick={() => setStep("waiting")} className="btn btn-primary disabled:opacity-50"><Icon name="send" size={18} />{t.sendDrivers}</button>
+          <button disabled={!mode} onClick={() => setStep("type")} className="btn btn-primary disabled:opacity-50">{t.nextBtn}</button>
+        </>)}
+        {step === "type" && (<>
+          {head("users", t.partyQ)}
+          <div className="grid gap-2">
+            <Counter label={t.adults} value={adults} set={setAdults} min={1} lang={lang} />
+            <Counter label={t.kids} value={kids} set={setKids} min={0} lang={lang} />
+          </div>
+          {withDriver && <p className="text-[13px] text-muted flex items-center gap-1.5"><Icon name="car" size={16} />{cls === "family" ? t.groupCar : t.soloCar}</p>}
+          <button onClick={() => setStep("cost")} className="btn btn-primary">{t.nextBtn}</button>
+        </>)}
+        {step === "cost" && (<>
+          {head("doc", t.costTitle)}
+          {cost.lines.length ? <CostCard cost={cost} lang={lang} t={t} bare /> : <p className="card p-4 text-center font-bold num">{t.costTotal}: {fmtNum(0, lang)} {t.sar}</p>}
+          {withDriver
+            ? <button onClick={() => { onDone(trip, false); setStep("waiting"); }} className="btn btn-primary"><Icon name="send" size={18} />{t.sendDrivers}</button>
+            : <button onClick={() => { onDone(trip, true); }} className="btn btn-primary"><Icon name="check" size={18} />{t.confirm}</button>}
+          <button onClick={() => setStep("type")} className="btn btn-ghost">{t.back}</button>
         </>)}
         {step === "waiting" && (
           <div className="py-6 grid gap-4 text-center" role="status" aria-live="polite">
@@ -1840,13 +1912,12 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
               ) : (
                 <div className="grid gap-2.5">
                   <p className="rounded-xl bg-psoft text-primary px-3 py-2 text-[13px] font-bold flex items-center gap-1.5" role="status"><Icon name="check" size={16} />{t.approved}</p>
+                  {planner.trip && <CostCard cost={planCost(plan, planner.trip, lang, t)} lang={lang} t={t} />}
                   {ride ? (<>
                     <DriverCard cls={ride.cls} lang={lang} t={t} compact />
                     <button onClick={() => setSheet("accepted")} className="btn btn-ghost">{t.silent}</button>
-                  </>) : planner.self ? (
-                    <p className="text-[13px] text-muted flex items-center gap-1.5"><Icon name="walk" size={16} />{t.selfNote}</p>
-                  ) : (
-                    <button onClick={() => setSheet("ask")} className="btn btn-ghost"><Icon name="car" size={18} />{t.driverQ}</button>
+                  </>) : !planner.trip && (
+                    <button onClick={() => setSheet("ask")} className="btn btn-ghost"><Icon name="route" size={18} />{t.howQ}</button>
                   )}
                   <button onClick={startTour} disabled={!landmarks.length} className="btn btn-primary"><Icon name="route" size={18} />{t.startTour}</button>
                 </div>
@@ -1856,8 +1927,8 @@ function PlannerScreen({ lang, t, go, setTour, setRoutePreview, openOrder, signM
         </section>
       )}
       {sheet && (
-        <DriverSheet start={sheet} lang={lang} t={t} signMode={signMode} ride={ride} setRide={setRide}
-          onSelf={() => { setPlanner((p) => ({ ...p, self: true })); setSheet(null); }} onClose={() => setSheet(null)} />
+        <DriverSheet start={sheet} plan={plan} lang={lang} t={t} ride={ride} setRide={setRide}
+          onDone={(trip, close) => { setPlanner((p) => ({ ...p, trip })); if (close) setSheet(null); }} onClose={() => setSheet(null)} />
       )}
     </main>
   );
